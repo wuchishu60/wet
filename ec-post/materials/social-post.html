@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>如何打造吸睛的社群媒體貼文</title>
+    <style>
+      :root {
+        /* 社群風格配色：漸層藍紫 */
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --primary-color: #667eea;
+        --accent-color: #ff6b6b;
+        --bg-color: #f3f4f6;
+        --card-bg: #ffffff;
+        --text-color: #2d3748;
+        --text-light: #718096;
+      }
+
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei",
+          sans-serif;
+        line-height: 1.6;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Header */
+      header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 3rem 1rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      header p {
+        margin-top: 10px;
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px 60px;
+      }
+
+      /* Section Title */
+      .section-title {
+        text-align: center;
+        font-size: 1.8rem;
+        color: var(--text-color);
+        margin-bottom: 2rem;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60%;
+        height: 4px;
+        background: var(--accent-color);
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+
+      /* Grid System */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 4rem;
+      }
+
+      /* Card Style */
+      .card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-top: 5px solid var(--primary-color);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h3 {
+        font-size: 1.4rem;
+        margin-top: 0;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+      }
+
+      .icon {
+        font-size: 1.8rem;
+        margin-right: 12px;
+        background: #edf2f7;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+
+      /* List Items */
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      li {
+        margin-bottom: 15px;
+        padding-left: 10px;
+        border-left: 3px solid #e2e8f0;
+      }
+
+      li strong {
+        display: block;
+        color: #2d3748;
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+      }
+
+      li span {
+        color: var(--text-light);
+        font-size: 0.95rem;
+      }
+
+      /* Category specific borders */
+      .card.strategy {
+        border-top-color: #4299e1;
+      }
+      .card.content {
+        border-top-color: #ed64a6;
+      }
+      .card.operation {
+        border-top-color: #48bb78;
+      }
+
+      .card.strategy h3 {
+        color: #2b6cb0;
+      }
+      .card.content h3 {
+        color: #b83280;
+      }
+      .card.operation h3 {
+        color: #2f855a;
+      }
+
+      /* Highlight Box */
+      .highlight {
+        background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .highlight h2 {
+        margin-top: 0;
+        font-size: 1.8rem;
+      }
+      .highlight p {
+        font-size: 1.1rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--text-light);
+        padding: 2rem;
+        border-top: 1px solid #e2e8f0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  
+  <meta name="description" content="結合策略性內容與受眾洞察，提升互動率的實戰指南 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="如何打造吸睛的社群媒體貼文">
+  <meta property="og:description" content="如何打造吸睛的社群媒體貼文">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+  <body>
+    <header>
+      <h1>如何打造吸睛的社群媒體貼文？</h1>
+      <p>結合策略性內容與受眾洞察，提升互動率的實戰指南</p>
+    </header>
+
+    <div class="container">
+      <div class="highlight">
+        <h2>核心心法</h2>
+        <p>
+          製作一篇具有吸引力的貼文，不僅是寫作，更需要結合「策略性的內容創作」與對「受眾喜好的深度了解」。
+        </p>
+      </div>
+
+      <h2 class="section-title">Step 1. 策略規劃</h2>
+      <div class="grid">
+        <div class="card strategy">
+          <h3><span class="icon">👥</span>了解你的受眾</h3>
+          <ul>
+            <li>
+              <strong>人口統計與行為分析</strong>
+              <span
+                >深入了解受眾的年齡、興趣和行為模式，根據這些資訊打造能引起共鳴的內容。</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="card strategy">
+          <h3><span class="icon">🎯</span>設定明確目標</h3>
+          <ul>
+            <li>
+              <strong>確立貼文目的</strong>
+              <span
+                >是為了傳遞資訊、娛樂觀眾、提高互動，還是推廣產品？目標明確才能引導內容方向。</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="card strategy">
+          <h3><span class="icon">🎨</span>保持品牌風格</h3>
+          <ul>
+            <li>
+              <strong>一致性的品牌形象</strong>
+              <span
+                >內容風格與視覺形象須保持一致，以便建立強而有力的品牌辨識度。</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Step 2. 內容創作技巧</h2>
+      <div class="grid">
+        <div class="card content">
+          <h3><span class="icon">🖼️</span>精選視覺素材</h3>
+          <ul>
+            <li>
+              <strong>高品質圖片或影片</strong>
+              <span
+                >視覺化的內容是吸睛的第一道防線，高品質素材能有效鼓勵觀眾停留與互動。</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="card content">
+          <h3><span class="icon">✍️</span>吸睛的標題</h3>
+          <ul>
+            <li>
+              <strong>簡潔有力的開場</strong>
+              <span
+                >擬定一個令人印象深刻的標題，確保與內容呼應並能瞬間引起好奇心。</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="card content">
+          <h3><span class="icon">📝</span>精簡內容 & 表情符號</h3>
+          <ul>
+            <li>
+              <strong>訊息清晰切中要點</strong>
+              <span
+                >避免過多冗言贅字。適度加入 Emoji
+                增添情感與趣味，讓貼文更具親和力。</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Step 3. 運營與互動</h2>
+      <div class="grid">
+        <div class="card operation">
+          <h3><span class="icon">🚀</span>呼籲行動 (CTA)</h3>
+          <ul>
+            <li>
+              <strong>引導受眾下一步</strong>
+              <span
+                >鼓勵採取行動，例如：詢問問題、請他們分享或點擊連結，進一步提升互動率。</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="card operation">
+          <h3><span class="icon">🏷️</span>標籤與關鍵字</h3>
+          <ul>
+            <li>
+              <strong>提高能見度</strong>
+              <span
+                >加入合適的主題標籤 (Hashtags)
+                與關鍵字，觸及更多潛在的陌生受眾。</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="card operation">
+          <h3><span class="icon">💬</span>互動與時機</h3>
+          <ul>
+            <li>
+              <strong>掌握黃金時段</strong>
+              <span
+                >善用分析工具找出受眾最活躍的時間點發文。隨時回覆留言，打造社群歸屬感。</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        參考資料：Kotler & Keller (Marketing Management), Tuten & Solomon
+        (Social Media Marketing)
+      </p>
+      <p>Copyright © 2024 吳季樹整理編著.</p>
+    </footer>
+  <a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

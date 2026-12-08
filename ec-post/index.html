@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook 社群經營教學資源中心 | 樹哥學習天地</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+            min-height: 100vh;
+            padding: 30px;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .header-logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #65676b;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .header-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1877f2;
+        }
+        
+        .stat-label {
+            color: #65676b;
+            font-size: 0.9rem;
+        }
+        
+        /* Category Section */
+        .category {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e4e6eb;
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .icon-blue { background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%); }
+        .icon-purple { background: linear-gradient(135deg, #833ab4 0%, #5851db 100%); }
+        .icon-orange { background: linear-gradient(135deg, #f56040 0%, #fcaf45 100%); }
+        .icon-green { background: linear-gradient(135deg, #00c853 0%, #69f0ae 100%); }
+        .icon-teal { background: linear-gradient(135deg, #00897b 0%, #4db6ac 100%); }
+        .icon-red { background: linear-gradient(135deg, #e53935 0%, #ff5252 100%); }
+        
+        .category h2 {
+            font-size: 1.4rem;
+            color: #1c1e21;
+        }
+        
+        /* Link Grid */
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: #f0f2f5;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #1c1e21;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-color: #1877f2;
+            background: linear-gradient(135deg, rgba(24,119,242,0.05) 0%, rgba(13,71,161,0.05) 100%);
+        }
+        
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .link-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: #1c1e21;
+        }
+        
+        .link-info p {
+            font-size: 0.85rem;
+            color: #65676b;
+        }
+        
+        .link-arrow {
+            margin-left: auto;
+            color: #1877f2;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .link-card:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+        
+        /* Featured Card */
+        .link-card.featured {
+            background: linear-gradient(135deg, rgba(24,119,242,0.1) 0%, rgba(13,71,161,0.1) 100%);
+            border: 2px solid #1877f2;
+        }
+        
+        .link-card.featured .link-icon {
+            background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .badge-new {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .badge-hot {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .badge-updated {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Quick Access */
+        .quick-access {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .quick-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .quick-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(24,119,242,0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 15px; }
+            .header h1 { font-size: 1.6rem; }
+            .link-grid { grid-template-columns: 1fr; }
+            .header-stats { gap: 20px; }
+        }
+    </style>
+
+  <meta name="description" content="📚樹哥學習天地—Facebook社群經營教學資源中心 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Facebook 社群經營教學資源中心 | 樹哥學習天地">
+  <meta property="og:description" content="Facebook 社群經營教學資源中心 | 樹哥學習天地">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+<body>
+<div class="offbar">🛟 <b>備援站</b>(學校伺服器維修期間使用)· 這一頁是<b>教材</b>,點卡片就能看 · 本單元:<a href="course.html">課程頁</a><a href="post-tool.html">作業工具</a></div>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-logo">
+                <i class="fab fa-facebook" style="color: #1877f2;"></i>
+            </div>
+            <h1>Facebook 社群經營教學資源中心</h1>
+            <p class="subtitle">樹哥學習天地 — 完整的社群經營學習路徑</p>
+            <div class="header-stats">
+                <div class="stat">
+                    <div class="stat-number">17</div>
+                    <div class="stat-label">教學資源</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">主題分類</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">學習價值</div>
+                </div>
+            </div>
+            <div class="quick-access">
+                <a href="#ads" class="quick-btn"><i class="fas fa-bullhorn"></i> FB廣告教學</a>
+                <a href="#content" class="quick-btn"><i class="fas fa-pen"></i> 貼文設計</a>
+                <a href="#strategy" class="quick-btn"><i class="fas fa-chess"></i> 社群策略</a>
+                <a href="materials/social-stream.html" class="quick-btn"><i class="fas fa-project-diagram"></i> 生態系統</a>
+            </div>
+        </div>
+
+        <!-- FB 廣告教學 -->
+        <div class="category" id="ads">
+            <div class="category-header">
+                <div class="category-icon icon-blue"><i class="fas fa-bullhorn"></i></div>
+                <h2>Facebook 廣告教學</h2>
+            </div>
+            <div class="link-grid">
+                <a href="materials/fb-ad-tutorial.html" class="link-card featured">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>FB 廣告文案 AI 指令教學 <span class="badge badge-hot">熱門</span></h3>
+                        <p>14 元素萬用模板 + Prompt 產生器</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 貼文設計與內容 -->
+        <div class="category" id="content">
+            <div class="category-header">
+                <div class="category-icon icon-purple"><i class="fas fa-pen-fancy"></i></div>
+                <h2>貼文設計與內容創作</h2>
+            </div>
+            <div class="link-grid">
+                <a href="materials/social-post.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #833ab4 0%, #5851db 100%);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>社群貼文</h3>
+                        <p>社群貼文基礎與撰寫技巧</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/post-design-6-types.html" class="link-card featured">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #ab47bc 0%, #7b1fa2 100%);">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>社群貼文設計教學 <span class="badge badge-updated">更新</span></h3>
+                        <p>貼文視覺設計與排版技巧</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/story-4-structure.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #7e57c2 0%, #512da8 100%);">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>故事大綱 4 結構教學</h3>
+                        <p>說故事的四大結構框架</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/video-and-post.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #9c27b0 0%, #6a1b9a 100%);">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>影音與貼文實戰攻略</h3>
+                        <p>影音內容製作與發布策略</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 社群策略與經營 -->
+        <div class="category" id="strategy">
+            <div class="category-header">
+                <div class="category-icon icon-orange"><i class="fas fa-chess"></i></div>
+                <h2>社群策略與經營</h2>
+            </div>
+            <div class="link-grid">
+                <a href="materials/social-stream.html" class="link-card featured">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>社群內容串流生態系統 <span class="badge badge-hot">重要</span></h3>
+                        <p>創作者→內容→平台→變現完整閉環</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/social-strategy-workbook.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>社群策略工作簿</h3>
+                        <p>互動式社群策略規劃工具</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/social-ocean.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #ff8a65 0%, #ff5722 100%);">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>社群大海</h3>
+                        <p>社群生態與趨勢分析</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/social-ocean-2.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #ffab91 0%, #ff8a65 100%);">
+                        <i class="fas fa-anchor"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>社群大海（續篇）</h3>
+                        <p>深入探索社群經營策略</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/social-practice.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #ff7043 0%, #e64a19 100%);">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>社群實作</h3>
+                        <p>社群經營實戰練習與案例</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 創作者推薦 -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-icon icon-green"><i class="fas fa-users"></i></div>
+                <h2>創作者推薦與學習</h2>
+            </div>
+            <div class="link-grid">
+                <a href="materials/facebook-pages.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>Facebook 推薦資源</h3>
+                        <p>精選 Facebook 學習資源</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/facebook-creators.html" class="link-card featured">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #00e676 0%, #00c853 100%);">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>創作者推薦清單 <span class="badge badge-new">新</span></h3>
+                        <p>12 位頂尖 FB 創作者必追名單</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 流量與自媒體 -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-icon icon-teal"><i class="fas fa-chart-line"></i></div>
+                <h2>流量經營與自媒體</h2>
+            </div>
+            <div class="link-grid">
+                <a href="materials/trafficflow.html" class="link-card featured">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #00695c 0%, #26a69a 100%);">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>數位流量導流策略 <span class="badge badge-hot">重要</span></h3>
+                        <p>商城、官網與社群媒體流量整合優化</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/traffic-flow.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #00897b 0%, #4db6ac 100%);">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>流量導流教學</h3>
+                        <p>社群流量導流策略與技巧</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+                <a href="materials/self-media.html" class="link-card">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);">
+                        <i class="fas fa-podcast"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>自媒體經營</h3>
+                        <p>自媒體品牌建立與經營策略</p>
+                    </div>
+                    <i class="fas fa-arrow-right link-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 學生作品範例 -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-icon icon-red"><i class="fas fa-trophy"></i></div>
+                <h2>🎓 學生作品範例</h2>
+            </div>
+            <div class="link-grid">
+                <a href="https://www.facebook.com/profile.php?id=61569928351634" target="_blank" class="link-card featured">
+                    <div class="link-icon" style="background: linear-gradient(135deg, #e53935 0%, #ff5252 100%);">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="link-info">
+                        <h3>袋愛 趣旅行 <span class="badge badge-new">學生作品</span></h3>
+                        <p>寵物用品品牌｜讓旅途輕鬆、陪伴更貼心</p>
+                    </div>
+                    <i class="fas fa-external-link-alt link-arrow"></i>
+                </a>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: #f0f2f5; border-radius: 10px; font-size: 0.9rem; color: #65676b;">
+                <i class="fas fa-info-circle" style="color: #1877f2;"></i> 
+                這是課程學生實際創建的 Facebook 粉絲專頁，展示社群經營的學習成果。
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>📚 樹哥學習天地 — Facebook 社群經營教學資源中心</p>
+            <p>持續學習，持續成長！</p>
+            <p style="margin-top: 15px; opacity: 0.7;">最後更新：2024 年 12 月</p>
+        </div>
+    </div>
+</body>
+</html>

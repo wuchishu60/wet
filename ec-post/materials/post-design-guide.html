@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貼文設計完全指南 — 六大類型全攻略</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent-orange: #f97316;
+            --accent-green: #22c55e;
+            --accent-blue: #3b82f6;
+            --accent-purple: #a855f7;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-white: #f8fafc;
+            --text-gray: #94a3b8;
+            --text-light: #cbd5e1;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --gradient-warm: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+            --gradient-cool: linear-gradient(135deg, #3b82f6 0%, #14b8a6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.5);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-author {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        .hero-types {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 2.5rem;
+        }
+
+        .hero-type {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .hero-type:hover {
+            background: rgba(99, 102, 241, 0.3);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--text-gray);
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: var(--text-white);
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 5rem;
+        }
+
+        /* Type Card - Main Style */
+        .type-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .type-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .type-header {
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+        }
+
+        .type-card:nth-child(1) .type-header { background: var(--gradient-warm); }
+        .type-card:nth-child(2) .type-header { background: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%); }
+        .type-card:nth-child(3) .type-header { background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); }
+        .type-card:nth-child(4) .type-header { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); }
+        .type-card:nth-child(5) .type-header { background: linear-gradient(135deg, #f97316 0%, #eab308 100%); }
+        .type-card:nth-child(6) .type-header { background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%); }
+
+        .type-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .type-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .type-title-icon {
+            font-size: 2rem;
+        }
+
+        .type-content {
+            padding: 2rem 2.5rem 2.5rem;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .type-card:nth-child(1) .feature-card::before { background: var(--accent-orange); }
+        .type-card:nth-child(2) .feature-card::before { background: var(--accent-green); }
+        .type-card:nth-child(3) .feature-card::before { background: var(--accent-purple); }
+        .type-card:nth-child(4) .feature-card::before { background: var(--accent-blue); }
+        .type-card:nth-child(5) .feature-card::before { background: var(--accent-orange); }
+        .type-card:nth-child(6) .feature-card::before { background: var(--accent-pink); }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .type-card:nth-child(1) .feature-icon { background: rgba(249, 115, 22, 0.15); }
+        .type-card:nth-child(2) .feature-icon { background: rgba(34, 197, 94, 0.15); }
+        .type-card:nth-child(3) .feature-icon { background: rgba(168, 85, 247, 0.15); }
+        .type-card:nth-child(4) .feature-icon { background: rgba(59, 130, 246, 0.15); }
+        .type-card:nth-child(5) .feature-icon { background: rgba(249, 115, 22, 0.15); }
+        .type-card:nth-child(6) .feature-icon { background: rgba(236, 72, 153, 0.15); }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .type-card:nth-child(1) .feature-title { color: var(--accent-orange); }
+        .type-card:nth-child(2) .feature-title { color: var(--accent-green); }
+        .type-card:nth-child(3) .feature-title { color: var(--accent-purple); }
+        .type-card:nth-child(4) .feature-title { color: var(--accent-blue); }
+        .type-card:nth-child(5) .feature-title { color: var(--accent-orange); }
+        .type-card:nth-child(6) .feature-title { color: var(--accent-pink); }
+
+        .feature-desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .summary-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .summary-item {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .summary-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .summary-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .summary-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Tips Box */
+        .tips-box {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tips-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .tips-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .tips-item::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-sub {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 3rem 1rem;
+            }
+
+            .type-header,
+            .type-content {
+                padding: 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-types {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+  <meta name="description" content="🌟產品亮點🔥促銷通知😄趣味內容📢廣告文🎬置入行銷📖故事化01🌟產品亮點📸功能展示圖文結合呈現產品核心功能與優勢，讓消費者一眼就能了解產品價值。 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="貼文設計完全指南 — 六大類型全攻略">
+  <meta property="og:description" content="貼文設計完全指南 — 六大類型全攻略">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>📝</span>
+                <span>社群行銷必修課</span>
+            </div>
+            <h1>貼文設計完全指南</h1>
+            <p class="hero-subtitle">掌握六大貼文類型，打造高互動社群內容</p>
+            <p class="hero-author">吳季樹 編著</p>
+            
+            <div class="hero-types">
+                <div class="hero-type">🌟 產品亮點</div>
+                <div class="hero-type">🔥 促銷通知</div>
+                <div class="hero-type">😄 趣味內容</div>
+                <div class="hero-type">📢 臉書廣告文</div>
+                <div class="hero-type">🎬 置入行銷文</div>
+                <div class="hero-type">📖 生活故事化文</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#type1" class="nav-link">🌟 產品亮點</a>
+            <a href="#type2" class="nav-link">🔥 促銷通知</a>
+            <a href="#type3" class="nav-link">😄 趣味內容</a>
+            <a href="#type4" class="nav-link">📢 廣告文</a>
+            <a href="#type5" class="nav-link">🎬 置入行銷</a>
+            <a href="#type6" class="nav-link">📖 故事化</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Type 1: 產品亮點 -->
+        <div id="type1" class="type-card">
+            <div class="type-header">
+                <div class="type-number">01</div>
+                <h2 class="type-title">
+                    <span class="type-title-icon">🌟</span>
+                    產品亮點
+                </h2>
+            </div>
+            <div class="type-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📸</div>
+                        <h3 class="feature-title">功能展示</h3>
+                        <p class="feature-desc">圖文結合呈現產品核心功能與優勢，讓消費者一眼就能了解產品價值。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏠</div>
+                        <h3 class="feature-title">使用情境</h3>
+                        <p class="feature-desc">設計符合消費者日常生活的應用場景，讓產品更具說服力與親和力。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3 class="feature-title">視覺吸引力</h3>
+                        <p class="feature-desc">加入圖示或短影片，增強視覺效果，讓貼文在動態牆中脫穎而出。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Type 2: 促銷通知 -->
+        <div id="type2" class="type-card">
+            <div class="type-header">
+                <div class="type-number">02</div>
+                <h2 class="type-title">
+                    <span class="type-title-icon">🔥</span>
+                    促銷通知
+                </h2>
+            </div>
+            <div class="type-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⏰</div>
+                        <h3 class="feature-title">限時優惠</h3>
+                        <p class="feature-desc">以倒數計時風格設計吸引消費者行動，創造緊迫感促進即時購買。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎁</div>
+                        <h3 class="feature-title">活動介紹</h3>
+                        <p class="feature-desc">推廣滿額折扣、加購優惠等活動資訊，清楚說明優惠內容與參與方式。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h3 class="feature-title">聯名或合作</h3>
+                        <p class="feature-desc">與其他品牌合作推出聯名促銷貼文，擴大觸及範圍與話題性。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Type 3: 趣味內容 -->
+        <div id="type3" class="type-card">
+            <div class="type-header">
+                <div class="type-number">03</div>
+                <h2 class="type-title">
+                    <span class="type-title-icon">😄</span>
+                    趣味內容
+                </h2>
+            </div>
+            <div class="type-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎭</div>
+                        <h3 class="feature-title">迷因創作</h3>
+                        <p class="feature-desc">將品牌與熱門迷因結合，增加互動性，讓內容更容易被分享傳播。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3 class="feature-title">流行趨勢</h3>
+                        <p class="feature-desc">抓住社交媒體當前話題（如節日、文化事件），搭上熱門議題的順風車。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🗳️</div>
+                        <h3 class="feature-title">互動貼文</h3>
+                        <p class="feature-desc">如「投票」或「猜猜看」等格式，吸引用戶參與，提高貼文互動率。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Type 4: 臉書廣告文 -->
+        <div id="type4" class="type-card">
+            <div class="type-header">
+                <div class="type-number">04</div>
+                <h2 class="type-title">
+                    <span class="type-title-icon">📢</span>
+                    臉書廣告文
+                </h2>
+            </div>
+            <div class="type-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3 class="feature-title">精準導向</h3>
+                        <p class="feature-desc">針對不同受眾設計個性化廣告文案，提高廣告的相關性與轉換率。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👆</div>
+                        <h3 class="feature-title">行動呼籲</h3>
+                        <p class="feature-desc">加入清楚的行動指引（如「立即購買」），引導用戶採取下一步行動。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎬</div>
+                        <h3 class="feature-title">影片廣告文</h3>
+                        <p class="feature-desc">引導用戶觀看品牌短片或教學內容，透過影音加深品牌印象。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Type 5: 置入行銷文 -->
+        <div id="type5" class="type-card">
+            <div class="type-header">
+                <div class="type-number">05</div>
+                <h2 class="type-title">
+                    <span class="type-title-icon">🎬</span>
+                    置入行銷文
+                </h2>
+            </div>
+            <div class="type-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📖</div>
+                        <h3 class="feature-title">故事化呈現</h3>
+                        <p class="feature-desc">以軟性方式嵌入產品，避免直白銷售語氣，讓內容更自然不生硬。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤳</div>
+                        <h3 class="feature-title">合作內容</h3>
+                        <p class="feature-desc">與網紅或內容創作者合作製作貼文，借助其影響力觸及更多受眾。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛋️</div>
+                        <h3 class="feature-title">產品植入</h3>
+                        <p class="feature-desc">在日常場景中自然展現品牌與產品，讓置入更加無痕且具說服力。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Type 6: 生活故事化文 -->
+        <div id="type6" class="type-card">
+            <div class="type-header">
+                <div class="type-number">06</div>
+                <h2 class="type-title">
+                    <span class="type-title-icon">📖</span>
+                    生活故事化文
+                </h2>
+            </div>
+            <div class="type-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏢</div>
+                        <h3 class="feature-title">品牌故事延伸</h3>
+                        <p class="feature-desc">分享與創辦人或產品相關的真實故事，建立品牌的人性化形象。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3 class="feature-title">用戶故事</h3>
+                        <p class="feature-desc">利用用戶回饋或成功案例撰寫感性內容，增加社會認同感。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">☕</div>
+                        <h3 class="feature-title">日常分享</h3>
+                        <p class="feature-desc">展示產品如何融入團隊或品牌的日常生活，拉近與消費者的距離。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-section">
+            <h3 class="summary-title">📝 六大貼文類型一覽</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon">🌟</div>
+                    <div class="summary-text">產品亮點</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">🔥</div>
+                    <div class="summary-text">促銷通知</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">😄</div>
+                    <div class="summary-text">趣味內容</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">📢</div>
+                    <div class="summary-text">廣告文案</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">🎬</div>
+                    <div class="summary-text">置入行銷</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">📖</div>
+                    <div class="summary-text">故事化文</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="tips-box">
+            <h3 class="tips-title">💡 貼文設計小技巧</h3>
+            <div class="tips-list">
+                <div class="tips-item">根據品牌調性選擇適合的貼文類型組合</div>
+                <div class="tips-item">保持發文頻率的一致性，建立受眾期待</div>
+                <div class="tips-item">善用數據分析，了解哪類貼文最受歡迎</div>
+                <div class="tips-item">圖文並茂，視覺設計要符合品牌風格</div>
+                <div class="tips-item">互動貼文可以有效提升觸及率與參與度</div>
+                <div class="tips-item">故事化內容更容易引起情感共鳴</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">掌握六大貼文類型，打造高互動社群內容</p>
+        <p class="footer-sub">貼文設計完全指南 — 吳季樹 編著</p>
+    </footer>
+<a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

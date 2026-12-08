@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>數位內容行銷實戰指南：貼文與影音攻略</title>
+    <style>
+      :root {
+        --primary-blue: #0056b3;
+        --secondary-blue: #007bff;
+        --primary-orange: #e67e22;
+        --bg-gray: #f4f6f9;
+        --white: #ffffff;
+        --text-main: #333;
+        --text-sub: #666;
+        --shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei",
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text-main);
+        background-color: var(--bg-gray);
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Hero Header */
+      header {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: var(--white);
+        padding: 4rem 1rem;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px 60px;
+      }
+
+      /* Section Styling */
+      .section-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        position: relative;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+        color: var(--primary-blue);
+        display: inline-block;
+        background: var(--bg-gray);
+        padding: 0 20px;
+        z-index: 1;
+        position: relative;
+      }
+
+      .section-header::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: #ddd;
+        top: 50%;
+        left: 0;
+        z-index: 0;
+      }
+
+      /* Grid Layout */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+        margin-bottom: 4rem;
+      }
+
+      .card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+        border-top: 5px solid transparent;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Social Media Styling */
+      .social-card {
+        border-top-color: var(--secondary-blue);
+      }
+
+      .social-card h3 {
+        color: var(--secondary-blue);
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        font-size: 1.4rem;
+      }
+
+      /* Video Styling */
+      .video-card {
+        border-top-color: var(--primary-orange);
+      }
+
+      .video-card h3 {
+        color: var(--primary-orange);
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        font-size: 1.4rem;
+      }
+
+      .icon {
+        font-size: 1.8rem;
+        margin-right: 12px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+      }
+
+      li {
+        margin-bottom: 12px;
+        padding-left: 20px;
+        position: relative;
+        color: var(--text-sub);
+      }
+
+      li strong {
+        color: var(--text-main);
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      /* Bullet points */
+      .social-card li::before {
+        content: "🔹";
+        position: absolute;
+        left: -5px;
+        font-size: 0.8rem;
+        top: 4px;
+      }
+
+      .video-card li::before {
+        content: "🔸";
+        position: absolute;
+        left: -5px;
+        font-size: 0.8rem;
+        top: 4px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #333;
+        color: #ccc;
+        text-align: center;
+        padding: 2rem;
+        margin-top: auto;
+      }
+
+      footer p {
+        margin: 0.5rem 0;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        .section-header h2 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  
+  <meta name="description" content="從社群圖文到商品影音，打造高互動與高轉換的內容策略|吳季樹編著 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="數位內容行銷實戰指南：貼文與影音攻略">
+  <meta property="og:description" content="數位內容行銷實戰指南：貼文與影音攻略">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+  <body>
+    <header>
+      <h1>數位內容行銷實戰指南</h1>
+      <p>從社群圖文到商品影音，打造高互動與高轉換的內容策略 | 吳季樹編著</p>
+    </header>
+
+    <div class="container">
+      <div class="section-header">
+        <h2>📱 打造吸睛社群貼文</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card social-card">
+          <h3><span class="icon">🎯</span>策略與受眾</h3>
+          <ul>
+            <li>
+              <strong>洞察受眾 (Target Audience)</strong
+              >了解粉絲的人口統計、興趣與行為，創作能引起共鳴的內容。
+            </li>
+            <li>
+              <strong>設定明確目標 (Goal Setting)</strong
+              >確立貼文目的：是傳遞資訊、娛樂觀眾、提高互動，還是推廣產品導購？
+            </li>
+            <li>
+              <strong>保持品牌一致性 (Consistency)</strong
+              >維持統一的視覺風格與語氣，建立強而有力的品牌辨識度。
+            </li>
+          </ul>
+        </div>
+
+        <div class="card social-card">
+          <h3><span class="icon">✍️</span>內容創作技巧</h3>
+          <ul>
+            <li>
+              <strong>吸睛標題 (Headlines)</strong
+              >撰寫簡潔有力且具吸引力的開場，激發讀者好奇心。
+            </li>
+            <li>
+              <strong>精選視覺素材 (Visuals)</strong
+              >使用高品質圖片或影片，視覺化內容是吸引目光的第一道防線。
+            </li>
+            <li>
+              <strong>精簡內容 (Concise)</strong
+              >訊息清晰切中要點，去除冗言贅字。
+            </li>
+            <li>
+              <strong>善用表情符號 (Emojis)</strong>適度加入 Emoji
+              增添情感與趣味，提升親和力。
+            </li>
+          </ul>
+        </div>
+
+        <div class="card social-card">
+          <h3><span class="icon">🚀</span>運營與增長</h3>
+          <ul>
+            <li>
+              <strong>呼籲行動 (CTA)</strong
+              >引導受眾下一步動作：點擊連結、留言分享或回答問題。
+            </li>
+            <li>
+              <strong>標籤與關鍵字 (Hashtags)</strong
+              >使用合適的主題標籤，提升自然觸及與能見度。
+            </li>
+            <li>
+              <strong>掌握發文時機 (Timing)</strong
+              >善用分析工具，選在受眾最活躍的時段發布。
+            </li>
+            <li>
+              <strong>積極互動 (Engagement)</strong
+              >回覆留言與私訊，營造社群歸屬感。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>🎬 商品融入影片製作攻略</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card video-card">
+          <h3><span class="icon">💡</span>前置企劃：靈魂與骨架</h3>
+          <ul>
+            <li>
+              <strong>商品核心 (Product)</strong
+              >提煉獨特賣點，並透過擺拍設計提升質感。
+            </li>
+            <li>
+              <strong>故事架構 (Storytelling)</strong> 1. 主角：誰在使用？<br />
+              2. 人設：針對誰設計？<br />
+              3. 情境：在什麼場景解決問題？<br />
+              4. 結構：起承轉合的安排。
+            </li>
+          </ul>
+        </div>
+
+        <div class="card video-card">
+          <h3><span class="icon">🎥</span>拍攝執行：視覺呈現</h3>
+          <ul>
+            <li>
+              <strong>鏡頭語言 (Camera)</strong
+              >善用特寫(細節)、近景(操作)、中景(環境)切換，豐富畫面層次。
+            </li>
+            <li>
+              <strong>光線佈局 (Lighting)</strong
+              >確保光線充足。運用正面光展示細節，側面光強調立體感。
+            </li>
+            <li>
+              <strong>內容解說 (Explanation)</strong
+              >演示具體用法、功能展示、操作示範及開箱體驗。
+            </li>
+          </ul>
+        </div>
+
+        <div class="card video-card">
+          <h3><span class="icon">✨</span>後期製作：畫龍點睛</h3>
+          <ul>
+            <li>
+              <strong>動態效果 (VFX)</strong
+              >加入轉場、特效或關鍵字卡，維持觀眾注意力。
+            </li>
+            <li><strong>聲音設計 (Audio)</strong>選擇合適的配樂與音效。</li>
+            <li>
+              <strong>口條表達 (Voiceover)</strong
+              >旁白需清晰流暢，語氣符合產品調性。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        參考資料：Kotler & Keller (Marketing Management), Tuten & Solomon
+        (Social Media Marketing)
+      </p>
+      <p>Copyright © 2024 吳季樹整理編著. All Rights Reserved.</p>
+    </footer>
+  <a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

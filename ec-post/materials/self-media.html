@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商品影片與自媒體經營全攻略</title>
+    <style>
+      :root {
+        /* 影片製作區塊色系 */
+        --video-primary: #2c3e50;
+        --video-accent: #e67e22;
+
+        /* 自媒體經營區塊色系 */
+        --media-primary: #34495e;
+        --media-accent: #3498db;
+
+        --bg-color: #f4f7f6;
+        --card-bg: #ffffff;
+        --text-color: #333;
+        --secondary-text: #555;
+      }
+
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei",
+          sans-serif;
+        line-height: 1.6;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 0;
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          #1a2a6c 0%,
+          #b21f1f 100%
+        ); /* 混合漸層 */
+        color: white;
+        padding: 4rem 1rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2.8rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      header p {
+        margin-top: 15px;
+        font-size: 1.2rem;
+        opacity: 0.95;
+        font-weight: 300;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Section Headers */
+      .section-header {
+        text-align: center;
+        margin: 60px 0 30px;
+        position: relative;
+      }
+
+      .section-header h2 {
+        font-size: 2.2rem;
+        color: var(--video-primary);
+        display: inline-block;
+        background: var(--bg-color);
+        padding: 0 20px;
+        z-index: 1;
+        position: relative;
+      }
+
+      .section-header::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #ddd;
+        z-index: 0;
+      }
+
+      .media-section h2 {
+        color: var(--media-primary);
+      }
+
+      /* Grid Layout */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+        margin-bottom: 50px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-top: 5px solid transparent;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Card Header & Content */
+      .card-header {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        background-color: #fff;
+      }
+
+      .icon {
+        font-size: 2rem;
+        margin-right: 15px;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #f0f0f0;
+      }
+
+      .card-title {
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin: 0;
+      }
+
+      .card-body {
+        padding: 25px;
+      }
+
+      /* Lists Styling */
+      ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+        color: var(--secondary-text);
+        font-size: 0.95rem;
+      }
+
+      li strong {
+        color: #333;
+      }
+
+      /* Video Section Specific Styles */
+      .video-card {
+        border-top-color: var(--video-accent);
+      }
+      .video-card .card-title {
+        color: var(--video-primary);
+      }
+      .video-card .icon {
+        color: var(--video-accent);
+        background: #fff5e6;
+      }
+
+      /* Media Section Specific Styles */
+      .media-card {
+        border-top-color: var(--media-accent);
+      }
+      .media-card .card-title {
+        color: var(--media-primary);
+      }
+      .media-card .icon {
+        color: var(--media-accent);
+        background: #eef7fc;
+      }
+
+      /* Highlight Box for Summaries */
+      .highlight-box {
+        background-color: #ffffff;
+        border-left: 6px solid #27ae60;
+        padding: 30px;
+        margin: 40px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .highlight-box h3 {
+        margin-top: 0;
+        color: #27ae60;
+        font-size: 1.5rem;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        background-color: #fff;
+        border-top: 1px solid #eee;
+        margin-top: 60px;
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        .section-header h2 {
+          font-size: 1.6rem;
+          padding: 0 10px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  
+  <meta name="description" content="從內容產製到品牌變現的實戰指南|吳季樹編著 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="商品影片與自媒體經營全攻略">
+  <meta property="og:description" content="商品影片與自媒體經營全攻略">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+  <body>
+    <header>
+      <h1>商品影片與自媒體經營全攻略</h1>
+      <p>從內容產製到品牌變現的實戰指南 | 吳季樹編著</p>
+    </header>
+
+    <div class="container">
+      <div class="section-header video-section">
+        <h2>PART 1. 商品融入影片製作攻略</h2>
+      </div>
+
+      <div class="highlight-box" style="border-left-color: var(--video-accent)">
+        <h3 style="color: var(--video-accent)">🎬 影片製作核心心法</h3>
+        <p>
+          一支成功的商品影片，不僅是展示規格，更要說出動人的故事。謹記<strong
+            >「70% 策劃 + 20% 拍攝 + 10% 後製」</strong
+          >的黃金比例，在開拍前落實分鏡腳本。
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card video-card">
+          <div class="card-header">
+            <span class="icon">🎁</span>
+            <h2 class="card-title">1. 商品 (Product)</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>提煉賣點 (USP)：</strong
+                >找出商品最獨特、最能解決問題的利益點。
+              </li>
+              <li>
+                <strong>質感擺拍：</strong
+                >運用背景紙或生活場景道具，提升商品視覺質感。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card video-card">
+          <div class="card-header">
+            <span class="icon">📜</span>
+            <h2 class="card-title">2. 故事架構 (Story)</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>主角與人設：</strong
+                >確立受眾形象，讓觀眾產生「這就是我」的共鳴。
+              </li>
+              <li>
+                <strong>情境導入：</strong
+                >描述痛點發生的場景（例如：下雨天鞋子濕掉）。
+              </li>
+              <li>
+                <strong>起承轉合：</strong
+                >善用「黃金3秒」抓住注意力，最後提出解決方案。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card video-card">
+          <div class="card-header">
+            <span class="icon">🗣️</span>
+            <h2 class="card-title">3. 內容解說 (Explain)</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>功能示範：</strong>步驟化教學，越簡單越好。</li>
+              <li>
+                <strong>實測驗證：</strong>透過暴力測試或 Before/After
+                對比展現說服力。
+              </li>
+              <li>
+                <strong>沉浸式開箱：</strong>還原消費者收到商品的真實喜悅感。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card video-card">
+          <div class="card-header">
+            <span class="icon">🎥</span>
+            <h2 class="card-title">4. 運鏡技巧 (Camera)</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>特寫 (Close-up)：</strong>強調材質細節、LOGO 或質感。
+              </li>
+              <li><strong>近景：</strong>展示手部操作與互動範圍。</li>
+              <li><strong>中景：</strong>交代環境背景與人物關係。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card video-card">
+          <div class="card-header">
+            <span class="icon">💡</span>
+            <h2 class="card-title">5. 佈光策略 (Lighting)</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>光線充足：</strong
+                >確保畫面清晰無噪點，自然光是最佳選擇。
+              </li>
+              <li><strong>正面光：</strong>清楚明亮，適合展示細節。</li>
+              <li><strong>側面光：</strong>創造陰影，強調立體感與紋理。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card video-card">
+          <div class="card-header">
+            <span class="icon">✨</span>
+            <h2 class="card-title">6. 後製剪輯 (Editing)</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>動態效果：</strong>加入轉場與關鍵字卡，維持觀看節奏。
+              </li>
+              <li>
+                <strong>聲音設計：</strong
+                >選擇合適的配樂與音效（如叮咚聲）抓回注意力。
+              </li>
+              <li>
+                <strong>口條：</strong>旁白語氣需清晰有熱情，可輔以 AI 配音。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header media-section">
+        <h2>PART 2. 自媒體經營實戰心法</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card media-card">
+          <div class="card-header">
+            <span class="icon">🎯</span>
+            <h2 class="card-title">一、定位與目標</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>明確定位：</strong
+                >找出你的利基市場（Niche），確認「你是誰」以及「服務誰」。
+              </li>
+              <li>
+                <strong>設定目標：</strong>制定具體可衡量的
+                KPI（如粉絲數、互動率、轉化率）。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card media-card">
+          <div class="card-header">
+            <span class="icon">📝</span>
+            <h2 class="card-title">二、內容策略</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>堅持品質：</strong>內容為王，提供有價值的資訊或娛樂。
+              </li>
+              <li>
+                <strong>形式多樣化：</strong>結合圖文、影音、直播等多種形式。
+              </li>
+              <li><strong>規律發布：</strong>制定排程表，培養粉絲收看習慣。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card media-card">
+          <div class="card-header">
+            <span class="icon">🎨</span>
+            <h2 class="card-title">三、品牌與差異化</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>視覺統一：</strong>建立一致的色調與風格，提升辨識度。
+              </li>
+              <li><strong>建立權威：</strong>展現專業知識或獨特個人魅力。</li>
+              <li>
+                <strong>差異化策略：</strong
+                >找出與競爭對手的不同之處，強化自身特色。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card media-card">
+          <div class="card-header">
+            <span class="icon">💬</span>
+            <h2 class="card-title">四、互動與粉絲</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>提升互動率：</strong>善用 CTA (Call to Action)
+                引導留言、分享。
+              </li>
+              <li>
+                <strong>社群連結：</strong>經營專屬社群（如 FB 社團、LINE
+                群），加強歸屬感。
+              </li>
+              <li>
+                <strong>真實互動：</strong
+                >親自回覆留言，甚至設計獎勵機制回饋鐵粉。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card media-card">
+          <div class="card-header">
+            <span class="icon">🚀</span>
+            <h2 class="card-title">五、流量與平台</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>平台選擇：</strong>依據受眾屬性選擇主力戰場（如 IG,
+                YouTube, Blog）。
+              </li>
+              <li>
+                <strong>SEO 與演算法：</strong
+                >優化關鍵字與標籤，爭取更多自然曝光。
+              </li>
+              <li>
+                <strong>跨平台整合：</strong>串聯不同平台流量，建立內容生態圈。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card media-card">
+          <div class="card-header">
+            <span class="icon">💰</span>
+            <h2 class="card-title">六、數據與變現</h2>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>
+                <strong>數據分析：</strong>定期追蹤後台數據，持續優化內容方向。
+              </li>
+              <li>
+                <strong>變現途徑：</strong>廣告分潤、業配、聯盟行銷、知識付費。
+              </li>
+              <li>
+                <strong>IP 化經營：</strong
+                >將粉絲轉化為忠實客戶，推出自有產品或服務，建立長期營利模式。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="border-left-color: var(--media-accent)">
+        <h3 style="color: var(--media-accent)">🚀 經營結論</h3>
+        <p>
+          自媒體經營是一場馬拉松，需要<strong>明確定位、優質內容、積極互動及數據驅動</strong>。成功的自媒體不僅能創造流量價值，更能實現個人
+          IP 的長期品牌發展與商業變現。
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <p>整理與編著：吳季樹 | 適用於自媒體教學與實作</p>
+      <p style="font-size: 0.8rem; margin-top: 10px; color: #aaa">
+        Reference: 社群內容串流圖 by 阿咪老師 (2020.08.02 v1)
+      </p>
+    </footer>
+  <a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

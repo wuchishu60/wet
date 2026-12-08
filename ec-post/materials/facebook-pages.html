@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>台灣 10 大著名 Facebook 粉絲團推薦 | 社群經營必修課</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* 沿用原本漂亮的 CSS 樣式 */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Noto Sans TC", sans-serif;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        min-height: 100vh;
+        padding: 30px;
+        line-height: 1.8;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .header {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 15px;
+      }
+
+      .header .subtitle {
+        color: #65676b;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+      }
+
+      .stats-row {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #1877f2;
+      }
+
+      .stat-label {
+        color: #65676b;
+        font-size: 0.9rem;
+      }
+
+      /* Category Navigation */
+      .category-nav {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .category-btn {
+        padding: 12px 24px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .category-btn:hover,
+      .category-btn.active {
+        background: white;
+        color: #1877f2;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Section */
+      .section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e4e6eb;
+      }
+
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+      }
+
+      .icon-blue {
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+      }
+      .icon-purple {
+        background: linear-gradient(135deg, #833ab4 0%, #5851db 100%);
+      }
+      .icon-orange {
+        background: linear-gradient(135deg, #f56040 0%, #fcaf45 100%);
+      }
+      .icon-green {
+        background: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);
+      }
+      .icon-red {
+        background: linear-gradient(135deg, #e53935 0%, #ff5252 100%);
+      }
+
+      .section h2 {
+        font-size: 1.4rem;
+        color: #1c1e21;
+      }
+
+      /* Creator Card */
+      .creator-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+      }
+
+      .creator-card {
+        background: #f0f2f5;
+        border-radius: 15px;
+        padding: 25px;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .creator-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        border-color: #1877f2;
+      }
+
+      .creator-card.featured {
+        background: linear-gradient(
+          135deg,
+          rgba(24, 119, 242, 0.1) 0%,
+          rgba(13, 71, 161, 0.1) 100%
+        );
+        border: 2px solid #1877f2;
+      }
+
+      .creator-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .creator-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .creator-info h3 {
+        font-size: 1.2rem;
+        color: #1c1e21;
+        margin-bottom: 3px;
+      }
+
+      .creator-info .title {
+        color: #65676b;
+        font-size: 0.9rem;
+      }
+
+      .creator-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-left: auto;
+      }
+
+      .badge-recommended {
+        background: #e7f3ff;
+        color: #1877f2;
+      }
+      .badge-top {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .badge-popular {
+        background: #fce4ec;
+        color: #c2185b;
+      }
+
+      .creator-description {
+        color: #606770;
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+        line-height: 1.7;
+      }
+
+      .creator-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .tag {
+        padding: 5px 12px;
+        background: white;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: #65676b;
+        border: 1px solid #dddfe2;
+      }
+
+      .creator-highlights {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+
+      .highlight-title {
+        font-weight: 600;
+        color: #1c1e21;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .highlight-list {
+        list-style: none;
+      }
+
+      .highlight-list li {
+        padding: 5px 0;
+        color: #606770;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .highlight-list li i {
+        color: #00c853;
+        margin-top: 4px;
+      }
+
+      .creator-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s;
+        font-size: 0.95rem;
+      }
+
+      .creator-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4);
+      }
+
+      /* Summary Table */
+      .summary-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      .summary-table th {
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: 500;
+      }
+
+      .summary-table td {
+        padding: 15px;
+        border-bottom: 1px solid #e4e6eb;
+        color: #606770;
+      }
+
+      .summary-table tr:hover {
+        background: #f0f2f5;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+        .header h1 {
+          font-size: 1.8rem;
+        }
+        .creator-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-row {
+          gap: 15px;
+        }
+      }
+    </style>
+  
+  <meta name="description" content="涵蓋知識、娛樂、新聞與生活，台灣社群最具影響力的精選清單 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台灣 10 大著名 Facebook 粉絲團推薦 | 社群經營必修課">
+  <meta property="og:description" content="台灣 10 大著名 Facebook 粉絲團推薦 | 社群經營必修課">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1><i class="fab fa-facebook"></i> 台灣 10 大著名 Facebook 粉絲團</h1>
+        <p class="subtitle">
+          涵蓋知識、娛樂、新聞與生活，台灣社群最具影響力的精選清單
+        </p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-number">10</div>
+            <div class="stat-label">頂尖粉專</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5</div>
+            <div class="stat-label">核心類別</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">百萬+</div>
+            <div class="stat-label">累積追蹤</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-nav">
+        <button
+          class="category-btn active"
+          onclick="scrollToSection('knowledge')"
+        >
+          <i class="fas fa-graduation-cap"></i> 知識教育
+        </button>
+        <button class="category-btn" onclick="scrollToSection('entertainment')">
+          <i class="fas fa-laugh-squint"></i> 娛樂網紅
+        </button>
+        <button class="category-btn" onclick="scrollToSection('news')">
+          <i class="fas fa-newspaper"></i> 新聞社群
+        </button>
+        <button class="category-btn" onclick="scrollToSection('lifestyle')">
+          <i class="fas fa-utensils"></i> 生活名人
+        </button>
+        <button class="category-btn" onclick="scrollToSection('art')">
+          <i class="fas fa-palette"></i> 圖文創作
+        </button>
+        <button class="category-btn" onclick="scrollToSection('summary')">
+          <i class="fas fa-list"></i> 總表
+        </button>
+      </div>
+
+      <div class="section" id="knowledge">
+        <div class="section-header">
+          <div class="section-icon icon-blue">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h2>知識與教育類</h2>
+        </div>
+
+        <div class="creator-grid">
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">滴</div>
+              <div class="creator-info">
+                <h3>阿滴英文</h3>
+                <div class="title">知識型 YouTuber</div>
+              </div>
+              <span class="creator-badge badge-recommended">知識首選</span>
+            </div>
+            <p class="creator-description">
+              台灣最具代表性的知識型創作者。以生活化、趣味的方式教學英文，內容不只侷限於語言，
+              更擴及生活 Vlog 與各類社會議題探討，受眾廣泛。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#英文教學</span>
+              <span class="tag">#教育</span>
+              <span class="tag">#YouTuber</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 實用的生活英語教學</li>
+                <li><i class="fas fa-check"></i> 具有社會影響力的議題倡導</li>
+                <li><i class="fas fa-check"></i> 高度互動的社群經營</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/RayDuEnglish"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">啾</div>
+              <div class="creator-info">
+                <h3>啾啾鞋</h3>
+                <div class="title">冷知識專家</div>
+              </div>
+              <span class="creator-badge badge-top">邏輯擔當</span>
+            </div>
+            <p class="creator-description">
+              以分享「冷知識」、科普內容與書評為主。擅長將複雜的理論或不為人知的小知識，
+              轉化為大眾容易吸收的趣味內容，滿足你的好奇心。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#冷知識</span>
+              <span class="tag">#科普</span>
+              <span class="tag">#書評</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 超有趣的冷知識分享</li>
+                <li><i class="fas fa-check"></i> 邏輯清晰的說書單元</li>
+                <li><i class="fas fa-check"></i> 知識轉譯的高手</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/chuchushoeTW"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="entertainment">
+        <div class="section-header">
+          <div class="section-icon icon-purple">
+            <i class="fas fa-laugh-squint"></i>
+          </div>
+          <h2>娛樂與網紅類</h2>
+        </div>
+
+        <div class="creator-grid">
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">嘎</div>
+              <div class="creator-info">
+                <h3>蔡阿嘎</h3>
+                <div class="title">YouTuber 長青樹</div>
+              </div>
+              <span class="creator-badge badge-popular">超高人氣</span>
+            </div>
+            <p class="creator-description">
+              網紅界的長青樹，內容涵蓋搞笑、時事評論、家庭生活（蔡桃貴、蔡波能）。
+              風格親民且具備高度互動性，是台灣社群發展的重要指標人物。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#搞笑</span>
+              <span class="tag">#親子</span>
+              <span class="tag">#時事</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 緊跟時事的幽默影片</li>
+                <li><i class="fas fa-check"></i> 療癒的親子互動日常</li>
+                <li><i class="fas fa-check"></i> 超強的粉絲黏著度</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/WithGaLoveTaiwan"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">群</div>
+              <div class="creator-info">
+                <h3>這群人 TGOP</h3>
+                <div class="title">戲劇創作團體</div>
+              </div>
+              <span class="creator-badge badge-top">經典必追</span>
+            </div>
+            <p class="creator-description">
+              以高品質的搞笑短劇、經典語錄系列廣受歡迎。擅長將日常生活的共鳴點轉化為戲劇內容，
+              每個角色都極具特色，是台灣極具指標性的團體創作者。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#短劇</span>
+              <span class="tag">#經典語錄</span>
+              <span class="tag">#搞笑</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 製作精良的喜劇腳本</li>
+                <li><i class="fas fa-check"></i> 引發共鳴的經典語錄</li>
+                <li><i class="fas fa-check"></i> 多元角色的精湛演技</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/thisgroupofpeople"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">夫</div>
+              <div class="creator-info">
+                <h3>那對夫妻</h3>
+                <div class="title">親子互動網紅</div>
+              </div>
+              <span class="creator-badge badge-popular">溫馨推薦</span>
+            </div>
+            <p class="creator-description">
+              Nico品筠 & Kim京燁，以紀錄夫妻生活趣事與女兒妮妮的互動聞名。
+              影片內容溫馨且幽默，真實呈現家庭生活的酸甜苦辣，擁有極高的互動率。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#夫妻日常</span>
+              <span class="tag">#親子</span>
+              <span class="tag">#療癒</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 爆笑的夫妻互整系列</li>
+                <li><i class="fas fa-check"></i> 溫暖的家庭生活紀錄</li>
+                <li><i class="fas fa-check"></i> 正能量的育兒觀念</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/1006nk"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="news">
+        <div class="section-header">
+          <div class="section-icon icon-green">
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <h2>新聞與社群類</h2>
+        </div>
+
+        <div class="creator-grid">
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">爆</div>
+              <div class="creator-info">
+                <h3>爆料公社</h3>
+                <div class="title">最大網路社群</div>
+              </div>
+              <span class="creator-badge badge-popular">話題中心</span>
+            </div>
+            <p class="creator-description">
+              台灣最大的網路社群之一，內容主要由網友投稿生活見聞、不公義事件或趣味影音。
+              這裡是台灣網路輿論的重要發源地，也是記者尋找新聞素材的寶庫。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#社群爆料</span>
+              <span class="tag">#即時話題</span>
+              <span class="tag">#正義發聲</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 最真實的網友投稿內容</li>
+                <li><i class="fas fa-check"></i> 即時的生活與社會議題</li>
+                <li><i class="fas fa-check"></i> 龐大的社群討論聲量</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/blcommune"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">ET</div>
+              <div class="creator-info">
+                <h3>ETtoday新聞雲</h3>
+                <div class="title">網路新聞媒體</div>
+              </div>
+              <span class="creator-badge badge-top">流量怪獸</span>
+            </div>
+            <p class="creator-description">
+              擁有龐大流量的網路媒體，擅長社群操作。內容涵蓋即時新聞、娛樂星光與寵物等
+              軟性議題，互動率與觸及率在媒體類粉專中名列前茅。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#即時新聞</span>
+              <span class="tag">#娛樂星光</span>
+              <span class="tag">#社群操作</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 24小時不間斷的新聞更新</li>
+                <li><i class="fas fa-check"></i> 活潑的小編互動風格</li>
+                <li><i class="fas fa-check"></i> 多元豐富的資訊管道</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/ETtoday"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="lifestyle">
+        <div class="section-header">
+          <div class="section-icon icon-orange">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h2>生活與名人</h2>
+        </div>
+
+        <div class="creator-grid">
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">信</div>
+              <div class="creator-info">
+                <h3>五月天 阿信</h3>
+                <div class="title">樂團主唱</div>
+              </div>
+              <span class="creator-badge badge-popular">互動王</span>
+            </div>
+            <p class="creator-description">
+              五月天主唱阿信的個人粉專。以其獨特的「阿信體」發文風格著稱，
+              經常親自回覆留言與粉絲幽默互動，是藝人中社群經營非常成功的案例。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#音樂人</span>
+              <span class="tag">#文青風格</span>
+              <span class="tag">#神回覆</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 充滿詩意的文字風格</li>
+                <li><i class="fas fa-check"></i> 驚喜的親自留言回覆</li>
+                <li><i class="fas fa-check"></i> 凝聚力極強的粉絲社群</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/ashin555"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">廚</div>
+              <div class="creator-info">
+                <h3>iCook 愛料理</h3>
+                <div class="title">最大食譜社群</div>
+              </div>
+              <span class="creator-badge badge-recommended">煮婦最愛</span>
+            </div>
+            <p class="creator-description">
+              台灣最大的食譜分享平台粉絲團。提供各類家常菜、甜點的製作教學與靈感，
+              對於喜愛烹飪或尋找晚餐靈感的族群來說，是絕對必備的實用工具。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#食譜</span>
+              <span class="tag">#烹飪教學</span>
+              <span class="tag">#美食</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 海量且實用的食譜資料庫</li>
+                <li><i class="fas fa-check"></i> 跟著做的影音教學</li>
+                <li><i class="fas fa-check"></i> 解決「今晚吃什麼」的煩惱</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/icooktw"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="art">
+        <div class="section-header">
+          <div class="section-icon icon-red">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h2>圖文創作類</h2>
+        </div>
+
+        <div class="creator-grid">
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">D</div>
+              <div class="creator-info">
+                <h3>Duncan</h3>
+                <div class="title">知名圖文創作者</div>
+              </div>
+              <span class="creator-badge badge-top">圖文始祖</span>
+            </div>
+            <p class="creator-description">
+              台灣極具代表性的圖文創作者，以黑白紅為主的簡約線條風格，搭配幽默、
+              諷刺或令人會心一笑的圖文內容，長期在社群上擁有極高的人氣。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#插畫</span>
+              <span class="tag">#幽默</span>
+              <span class="tag">#時事梗</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 特色亮點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 辨識度極高的畫風</li>
+                <li><i class="fas fa-check"></i> 一針見血的幽默感</li>
+                <li><i class="fas fa-check"></i> 跨界合作的創意展現</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/duncanlindesign"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤粉專
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="summary">
+        <div class="section-header">
+          <div class="section-icon icon-blue"><i class="fas fa-list"></i></div>
+          <h2>10 大粉專總整理</h2>
+        </div>
+
+        <div style="overflow-x: auto">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>粉專名稱</th>
+                <th>主要類別</th>
+                <th>內容特色</th>
+                <th>推薦原因</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>阿滴英文</strong></td>
+                <td>知識教育</td>
+                <td>生活英語、社會議題</td>
+                <td>知識與趣味兼具的學習首選</td>
+              </tr>
+              <tr>
+                <td><strong>啾啾鞋</strong></td>
+                <td>知識教育</td>
+                <td>冷知識、書評</td>
+                <td>滿足好奇心與邏輯思考</td>
+              </tr>
+              <tr>
+                <td><strong>蔡阿嘎</strong></td>
+                <td>娛樂網紅</td>
+                <td>搞笑、時事、親子</td>
+                <td>貼近台灣地氣的歡樂泉源</td>
+              </tr>
+              <tr>
+                <td><strong>這群人 TGOP</strong></td>
+                <td>娛樂網紅</td>
+                <td>短劇、經典語錄</td>
+                <td>高品質的戲劇與共鳴腳本</td>
+              </tr>
+              <tr>
+                <td><strong>那對夫妻</strong></td>
+                <td>娛樂網紅</td>
+                <td>夫妻互動、親子</td>
+                <td>溫馨療癒的家庭日常</td>
+              </tr>
+              <tr>
+                <td><strong>爆料公社</strong></td>
+                <td>新聞社群</td>
+                <td>網友投稿、即時爆料</td>
+                <td>掌握第一手社會話題與輿論</td>
+              </tr>
+              <tr>
+                <td><strong>ETtoday</strong></td>
+                <td>新聞社群</td>
+                <td>即時新聞、軟性議題</td>
+                <td>資訊更新最快的社群媒體</td>
+              </tr>
+              <tr>
+                <td><strong>五月天 阿信</strong></td>
+                <td>生活名人</td>
+                <td>心情隨筆、粉絲互動</td>
+                <td>與偶像零距離的互動體驗</td>
+              </tr>
+              <tr>
+                <td><strong>iCook 愛料理</strong></td>
+                <td>生活名人</td>
+                <td>食譜分享、料理教學</td>
+                <td>最實用的廚房靈感資料庫</td>
+              </tr>
+              <tr>
+                <td><strong>Duncan</strong></td>
+                <td>圖文創作</td>
+                <td>幽默插畫、時事梗</td>
+                <td>圖文界最具代表性的創作者</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>📚 本清單由 AI 助理根據您的需求整理製作</p>
+        <p>最後更新：2024 年 12 月 | 點擊卡片連結即可前往對應粉絲專頁</p>
+      </div>
+    </div>
+
+    <script>
+      function scrollToSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // Update active button
+        document.querySelectorAll(".category-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.currentTarget.classList.add("active");
+      }
+    </script>
+  <a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

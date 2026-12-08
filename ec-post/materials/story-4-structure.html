@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故事大綱的4結構 — 起承轉合</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #faf8f5;
+            --color-text: #2d2a26;
+            --color-accent-1: #c94a3a;  /* 起 - 紅色 */
+            --color-accent-2: #e8a838;  /* 承 - 金色 */
+            --color-accent-3: #3a8c7d;  /* 轉 - 青色 */
+            --color-accent-4: #5a4a9e;  /* 合 - 紫色 */
+            --color-ink: #1a1816;
+            --color-paper: #f5f0e8;
+            --font-display: 'Noto Serif TC', serif;
+            --font-body: 'Noto Sans TC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #faf8f5 0%, #f0ebe3 50%, #e8e0d5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(201, 74, 58, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(90, 74, 158, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(201, 74, 58, 0.1);
+            border: 1px solid rgba(201, 74, 58, 0.3);
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            color: var(--color-accent-1);
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(135deg, var(--color-accent-1), var(--color-accent-2), var(--color-accent-3), var(--color-accent-4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-chars {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .hero-char {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .hero-char:nth-child(1) { background: var(--color-accent-1); }
+        .hero-char:nth-child(2) { background: var(--color-accent-2); }
+        .hero-char:nth-child(3) { background: var(--color-accent-3); }
+        .hero-char:nth-child(4) { background: var(--color-accent-4); }
+
+        .hero-char:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--color-text);
+            opacity: 0.5;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav.visible {
+            transform: translateY(0);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent-1);
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: white;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 60px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #888;
+        }
+
+        /* Structure Cards */
+        .structure-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .structure-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .structure-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .structure-card:hover::before {
+            width: 10px;
+        }
+
+        .card-hook::before { background: var(--color-accent-1); }
+        .card-problem::before { background: var(--color-accent-2); }
+        .card-solution::before { background: var(--color-accent-3); }
+        .card-conclusion::before { background: var(--color-accent-4); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .card-hook .card-icon { background: linear-gradient(135deg, var(--color-accent-1), #e85a4a); }
+        .card-problem .card-icon { background: linear-gradient(135deg, var(--color-accent-2), #f5b848); }
+        .card-solution .card-icon { background: linear-gradient(135deg, var(--color-accent-3), #4a9c8d); }
+        .card-conclusion .card-icon { background: linear-gradient(135deg, var(--color-accent-4), #7a6abe); }
+
+        .card-title-group h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-title-group p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .card-goal {
+            background: var(--color-paper);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-goal h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-goal p {
+            font-size: 1.1rem;
+            color: var(--color-ink);
+        }
+
+        .card-methods h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .method-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .method-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: #fafafa;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .method-list li:hover {
+            background: var(--color-paper);
+            transform: translateX(5px);
+        }
+
+        .method-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .card-hook .method-icon { background: rgba(201, 74, 58, 0.15); }
+        .card-problem .method-icon { background: rgba(232, 168, 56, 0.15); }
+        .card-solution .method-icon { background: rgba(58, 140, 125, 0.15); }
+        .card-conclusion .method-icon { background: rgba(90, 74, 158, 0.15); }
+
+        /* Examples Section */
+        .examples-section {
+            background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-bg) 100%);
+            padding: 6rem 2rem;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .example-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .example-header {
+            padding: 2rem;
+            color: white;
+        }
+
+        .example-commercial .example-header {
+            background: linear-gradient(135deg, var(--color-accent-1), var(--color-accent-2));
+        }
+
+        .example-story .example-header {
+            background: linear-gradient(135deg, var(--color-accent-3), var(--color-accent-4));
+        }
+
+        .example-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .example-content {
+            padding: 2rem;
+        }
+
+        .example-step {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .example-step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .example-step-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .step-hook { background: var(--color-accent-1); }
+        .step-problem { background: var(--color-accent-2); }
+        .step-solution { background: var(--color-accent-3); }
+        .step-conclusion { background: var(--color-accent-4); }
+
+        .example-step p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            padding: 6rem 2rem;
+            background: var(--color-ink);
+            color: white;
+        }
+
+        .summary-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .summary-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-desc {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .summary-item {
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .summary-item:nth-child(1) { background: rgba(201, 74, 58, 0.2); }
+        .summary-item:nth-child(2) { background: rgba(232, 168, 56, 0.2); }
+        .summary-item:nth-child(3) { background: rgba(58, 140, 125, 0.2); }
+        .summary-item:nth-child(4) { background: rgba(90, 74, 158, 0.2); }
+
+        .summary-item:hover {
+            transform: scale(1.05);
+        }
+
+        .summary-char {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-item:nth-child(1) .summary-char { color: var(--color-accent-1); }
+        .summary-item:nth-child(2) .summary-char { color: var(--color-accent-2); }
+        .summary-item:nth-child(3) .summary-char { color: var(--color-accent-3); }
+        .summary-item:nth-child(4) .summary-char { color: var(--color-accent-4); }
+
+        .summary-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-item p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: var(--color-bg);
+            border-top: 1px solid #eee;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Animations on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-chars {
+                gap: 1rem;
+            }
+
+            .hero-char {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .structure-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+  <meta name="description" content="掌握「起、承、轉、合」四大要素，讓你的故事更具吸引力與說服力 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="故事大綱的4結構 — 起承轉合">
+  <meta property="og:description" content="故事大綱的4結構 — 起承轉合">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-content">
+            <div class="nav-logo">故事4結構</div>
+            <ul class="nav-links">
+                <li><a href="#hook"><span class="nav-dot" style="background: var(--color-accent-1)"></span>起</a></li>
+                <li><a href="#problem"><span class="nav-dot" style="background: var(--color-accent-2)"></span>承</a></li>
+                <li><a href="#solution"><span class="nav-dot" style="background: var(--color-accent-3)"></span>轉</a></li>
+                <li><a href="#conclusion"><span class="nav-dot" style="background: var(--color-accent-4)"></span>合</a></li>
+                <li><a href="#examples">實例</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">📖 故事創作指南</span>
+            <h1>
+                故事大綱的
+                <span>4 結構</span>
+            </h1>
+            <p class="hero-subtitle">
+                掌握「起、承、轉、合」四大要素，
+                讓你的故事更具吸引力與說服力
+            </p>
+            <div class="hero-chars">
+                <a href="#hook" class="hero-char">起</a>
+                <a href="#problem" class="hero-char">承</a>
+                <a href="#solution" class="hero-char">轉</a>
+                <a href="#conclusion" class="hero-char">合</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Structure 1: Hook -->
+    <section class="section" id="hook">
+        <div class="structure-card card-hook animate-on-scroll">
+            <div class="card-header">
+                <div class="card-icon">起</div>
+                <div class="card-title-group">
+                    <h3>起（Hook）</h3>
+                    <p>吸引注意力</p>
+                </div>
+            </div>
+            <div class="card-goal">
+                <h4>🎯 目標</h4>
+                <p>迅速抓住觀眾的興趣，讓他們願意繼續觀看或閱讀。</p>
+            </div>
+            <div class="card-methods">
+                <h4>實踐方式</h4>
+                <ul class="method-list">
+                    <li>
+                        <span class="method-icon">❓</span>
+                        <div>
+                            <strong>提出問題</strong>
+                            <p>「你是否常常……？」引發觀眾思考</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="method-icon">🔮</span>
+                        <div>
+                            <strong>創造懸念</strong>
+                            <p>提供一個引人好奇的場景或情節</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="method-icon">⚡</span>
+                        <div>
+                            <strong>展現衝突</strong>
+                            <p>暗示主角面臨的挑戰或問題</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure 2: Problem -->
+    <section class="section" id="problem">
+        <div class="structure-card card-problem animate-on-scroll">
+            <div class="card-header">
+                <div class="card-icon">承</div>
+                <div class="card-title-group">
+                    <h3>承（Problem / Conflict）</h3>
+                    <p>提出問題或衝突</p>
+                </div>
+            </div>
+            <div class="card-goal">
+                <h4>🎯 目標</h4>
+                <p>讓觀眾產生共鳴，進一步投入情節。</p>
+            </div>
+            <div class="card-methods">
+                <h4>實踐方式</h4>
+                <ul class="method-list">
+                    <li>
+                        <span class="method-icon">😰</span>
+                        <div>
+                            <strong>描述困難</strong>
+                            <p>描述主角所面臨的困難、挑戰或衝突</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="method-icon">📈</span>
+                        <div>
+                            <strong>強化張力</strong>
+                            <p>強化問題的重要性，讓觀眾感受到張力與需求</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure 3: Solution -->
+    <section class="section" id="solution">
+        <div class="structure-card card-solution animate-on-scroll">
+            <div class="card-header">
+                <div class="card-icon">轉</div>
+                <div class="card-title-group">
+                    <h3>轉（Solution / Turning Point）</h3>
+                    <p>解決方案或轉折</p>
+                </div>
+            </div>
+            <div class="card-goal">
+                <h4>🎯 目標</h4>
+                <p>提供解決問題的方法，推動情節進展。</p>
+            </div>
+            <div class="card-methods">
+                <h4>實踐方式</h4>
+                <ul class="method-list">
+                    <li>
+                        <span class="method-icon">💡</span>
+                        <div>
+                            <strong>解決方案</strong>
+                            <p>介紹商品功能、工具或幫助主角的關鍵轉折</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="method-icon">🔄</span>
+                        <div>
+                            <strong>情節轉折</strong>
+                            <p>情況突然發生變化，帶來希望或新的視角</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure 4: Conclusion -->
+    <section class="section" id="conclusion">
+        <div class="structure-card card-conclusion animate-on-scroll">
+            <div class="card-header">
+                <div class="card-icon">合</div>
+                <div class="card-title-group">
+                    <h3>合（Resolution / Conclusion）</h3>
+                    <p>結局與核心訊息</p>
+                </div>
+            </div>
+            <div class="card-goal">
+                <h4>🎯 目標</h4>
+                <p>收尾總結，傳遞主題或核心訊息。</p>
+            </div>
+            <div class="card-methods">
+                <h4>實踐方式</h4>
+                <ul class="method-list">
+                    <li>
+                        <span class="method-icon">✅</span>
+                        <div>
+                            <strong>呈現結果</strong>
+                            <p>讓觀眾看到問題已經解決</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="method-icon">👆</span>
+                        <div>
+                            <strong>行動呼籲（CTA）</strong>
+                            <p>引導觀眾購買、訂閱或採取下一步行動</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="method-icon">💝</span>
+                        <div>
+                            <strong>傳遞情感</strong>
+                            <p>留下深刻印象或啟示，激勵觀眾</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples-section" id="examples">
+        <div class="section-header">
+            <div class="section-number" style="background: linear-gradient(135deg, var(--color-accent-1), var(--color-accent-4));">📝</div>
+            <h2 class="section-title">實際案例</h2>
+            <p class="section-subtitle">看看如何將四結構應用在不同類型的內容中</p>
+        </div>
+        <div class="examples-grid">
+            <!-- Commercial Example -->
+            <div class="example-card example-commercial animate-on-scroll">
+                <div class="example-header">
+                    <h3>🤖 商品影片</h3>
+                    <p>智慧掃地機器人</p>
+                </div>
+                <div class="example-content">
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-hook">起</span>
+                        </div>
+                        <p>「你每天花多少時間打掃地板？家務真的讓你精疲力盡嗎？」</p>
+                    </div>
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-problem">承</span>
+                        </div>
+                        <p>畫面展示傳統掃地工具的不便：彎腰拖地、灰塵飛揚、耗時耗力。「打掃太累了，還浪費時間！」</p>
+                    </div>
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-solution">轉</span>
+                        </div>
+                        <p>智慧掃地機器人自動運行，輕鬆清潔地板，使用者悠閒地喝咖啡。「這款掃地機器人可以自動打掃！」</p>
+                    </div>
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-conclusion">合</span>
+                        </div>
+                        <p>結尾展示乾淨的地板與輕鬆的生活。「立即購買，讓生活更輕鬆！點擊下方連結，享受限時優惠！」</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Example -->
+            <div class="example-card example-story animate-on-scroll">
+                <div class="example-header">
+                    <h3>🎬 故事影片</h3>
+                    <p>懸疑劇情短片</p>
+                </div>
+                <div class="example-content">
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-hook">起</span>
+                        </div>
+                        <p>「一個普通的上班族，今天卻遇到一件不可思議的事……」</p>
+                    </div>
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-problem">承</span>
+                        </div>
+                        <p>他遲到了，錢包不見了，還收到一個匿名威脅信……接連的意外讓他陷入困境。</p>
+                    </div>
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-solution">轉</span>
+                        </div>
+                        <p>他發現了一條神秘的線索，指引他找到真相，情況開始出現轉機。</p>
+                    </div>
+                    <div class="example-step">
+                        <div class="example-step-header">
+                            <span class="step-badge step-conclusion">合</span>
+                        </div>
+                        <p>「這一天，他不僅找到了真相，也找回了人生的意義。」故事留下深刻餘韻。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section class="summary-section">
+        <div class="summary-content animate-on-scroll">
+            <h2 class="summary-title">總結</h2>
+            <p class="summary-desc">
+                「起承轉合」結構適合影片腳本、廣告故事或教學設計，
+                能快速吸引觀眾並傳達重點。
+            </p>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-char">起</div>
+                    <h4>Hook</h4>
+                    <p>吸引注意力，開場抓住觀眾興趣</p>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-char">承</div>
+                    <h4>Problem</h4>
+                    <p>提出問題或衝突，讓觀眾共鳴</p>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-char">轉</div>
+                    <h4>Solution</h4>
+                    <p>提供解決方案或出現轉折</p>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-char">合</div>
+                    <h4>Conclusion</h4>
+                    <p>收尾並傳達核心訊息，加入 CTA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>故事大綱的 4 結構 — 吳季樹編著</p>
+    </footer>
+
+    <script>
+        // Navigation visibility on scroll
+        const nav = document.getElementById('nav');
+        const hero = document.querySelector('.hero');
+        
+        const observerNav = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    nav.classList.remove('visible');
+                } else {
+                    nav.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        observerNav.observe(hero);
+
+        // Animate elements on scroll
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+        
+        const observerAnimate = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { 
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        animateElements.forEach(el => observerAnimate.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

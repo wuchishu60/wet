@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>內容創作雙引擎：影音與貼文攻略</title>
+    <style>
+      :root {
+        /* 影片區塊主色 */
+        --video-main: #6a11cb;
+        --video-light: #f3e5f5;
+
+        /* 貼文區塊主色 */
+        --post-main: #2575fc;
+        --post-light: #e3f2fd;
+
+        --text-dark: #333;
+        --text-gray: #666;
+        --bg-body: #fdfdfd;
+        --white: #fff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei",
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-body);
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Hero Section */
+      header {
+        background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+        color: var(--white);
+        padding: 4rem 1rem;
+        text-align: center;
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        margin-bottom: 2rem;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin: 0 0 1rem 0;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        font-weight: 300;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px 60px;
+      }
+
+      /* Section Styling */
+      .section-title {
+        text-align: center;
+        font-size: 2rem;
+        margin: 50px 0 30px;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0 15px;
+      }
+
+      .section-title::before {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        border-radius: 2px;
+      }
+
+      .video-title {
+        color: var(--video-main);
+      }
+      .video-title::before {
+        background-color: var(--video-main);
+      }
+
+      .post-title {
+        color: var(--post-main);
+      }
+      .post-title::before {
+        background-color: var(--post-main);
+      }
+
+      /* Grid System */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      /* Card Design */
+      .card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .card h3 {
+        font-size: 1.4rem;
+        margin: 0 0 15px 0;
+        display: flex;
+        align-items: center;
+      }
+
+      /* Video Card Specifics */
+      .video-card {
+        border-top: 5px solid var(--video-main);
+      }
+      .video-card h3 {
+        color: var(--video-main);
+      }
+      .video-card .tag {
+        background: var(--video-light);
+        color: var(--video-main);
+      }
+
+      /* Post Card Specifics */
+      .post-card {
+        border-top: 5px solid var(--post-main);
+      }
+      .post-card h3 {
+        color: var(--post-main);
+      }
+      .post-card .tag {
+        background: var(--post-light);
+        color: var(--post-main);
+      }
+
+      /* Content Styling */
+      .content-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .content-list li {
+        margin-bottom: 10px;
+        padding-left: 20px;
+        position: relative;
+        font-size: 0.95rem;
+        color: var(--text-gray);
+      }
+
+      .content-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      /* Divider */
+      .divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, #ccc, transparent);
+        margin: 60px 0;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+        font-size: 0.9rem;
+        background: #f8f9fa;
+        border-top: 1px solid #eee;
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  
+  <meta name="description" content="專注於展示產品的核心優勢與獨特功能，用精美的圖片搭配簡潔有力的文案，直接擊中消費者痛點。 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="內容創作雙引擎：影音與貼文攻略">
+  <meta property="og:description" content="內容創作雙引擎：影音與貼文攻略">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+  <body>
+    <header>
+      <h1>內容創作雙引擎</h1>
+      <p>商品影片製作 x 社群貼文設計 | 吳季樹編著</p>
+    </header>
+
+    <div class="container">
+      <h2 class="section-title video-title">🎬 商品融入影片六大重點</h2>
+      <div class="grid">
+        <div class="card video-card">
+          <span class="card-icon">🎁</span>
+          <h3>商品呈現 (Product)</h3>
+          <span class="tag">核心主角</span>
+          <ul class="content-list">
+            <li>
+              <strong>提煉賣點：</strong
+              >找出商品最獨特的優勢（USP），解決什麼問題？
+            </li>
+            <li>
+              <strong>質感擺拍：</strong
+              >運用背景、道具進行靜物攝影，提升視覺價值感。
+            </li>
+          </ul>
+        </div>
+
+        <div class="card video-card">
+          <span class="card-icon">📜</span>
+          <h3>故事架構 (Story)</h3>
+          <span class="tag">黃金4結構</span>
+          <ul class="content-list">
+            <li><strong>主角：</strong>影片中的核心人物是誰？</li>
+            <li>
+              <strong>人設：</strong>針對受眾設定的角色背景（如忙碌上班族）。
+            </li>
+            <li><strong>情境：</strong>發生痛點的時間與地點。</li>
+            <li><strong>解決方案：</strong>商品如何登場解決問題。</li>
+          </ul>
+        </div>
+
+        <div class="card video-card">
+          <span class="card-icon">🗣️</span>
+          <h3>內容解說 (Explain)</h3>
+          <span class="tag">消除疑慮</span>
+          <ul class="content-list">
+            <li><strong>用法教學：</strong>步驟化展示如何操作。</li>
+            <li><strong>功能示範：</strong>實際測試（如防水、耐摔）。</li>
+            <li><strong>開箱體驗：</strong>展示包裝與內容物，還原收貨驚喜。</li>
+          </ul>
+        </div>
+
+        <div class="card video-card">
+          <span class="card-icon">🎥</span>
+          <h3>運鏡技巧 (Camera)</h3>
+          <span class="tag">視覺層次</span>
+          <ul class="content-list">
+            <li><strong>特寫：</strong>強調材質細節、LOGO。</li>
+            <li><strong>近景：</strong>展示手部操作與互動。</li>
+            <li><strong>中景：</strong>交代環境與人物關係。</li>
+          </ul>
+        </div>
+
+        <div class="card video-card">
+          <span class="card-icon">💡</span>
+          <h3>佈光策略 (Lighting)</h3>
+          <span class="tag">影片質感</span>
+          <ul class="content-list">
+            <li><strong>光線充足：</strong>避免畫面噪點，確保清晰。</li>
+            <li><strong>正面光：</strong>清楚展示細節。</li>
+            <li><strong>側面光：</strong>強調立體感與輪廓。</li>
+          </ul>
+        </div>
+
+        <div class="card video-card">
+          <span class="card-icon">✨</span>
+          <h3>後製剪輯 (Post-Prod)</h3>
+          <span class="tag">畫龍點睛</span>
+          <ul class="content-list">
+            <li><strong>動態效果：</strong>轉場、特效、關鍵字卡。</li>
+            <li>
+              <strong>聲音設計：</strong>清晰的口條配音、合適的背景音樂(BGM)。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title post-title">📱 社群貼文設計六大類型</h2>
+      <div class="grid">
+        <div class="card post-card">
+          <span class="card-icon">🌟</span>
+          <h3>1. 產品亮點文</h3>
+          <p style="color: #666; font-size: 0.95rem">
+            專注於展示產品的核心優勢與獨特功能，用精美的圖片搭配簡潔有力的文案，直接擊中消費者痛點。
+          </p>
+        </div>
+
+        <div class="card post-card">
+          <span class="card-icon">📢</span>
+          <h3>2. 促銷通知文</h3>
+          <p style="color: #666; font-size: 0.95rem">
+            發布限時優惠、折扣代碼或免運活動。重點在於創造「急迫感」與「行動呼籲
+            (CTA)」，讓粉絲立即下單。
+          </p>
+        </div>
+
+        <div class="card post-card">
+          <span class="card-icon">😄</span>
+          <h3>3. 趣味互動文</h3>
+          <p style="color: #666; font-size: 0.95rem">
+            發布迷因梗圖、冷知識或輕鬆的話題，目的不在銷售，而在於提高粉絲的按讚、留言與分享率。
+          </p>
+        </div>
+
+        <div class="card post-card">
+          <span class="card-icon">🎯</span>
+          <h3>4. 臉書廣告文</h3>
+          <p style="color: #666; font-size: 0.95rem">
+            針對冷陌生客群設計的貼文，結構通常包含：吸睛標題、痛點描述、產品解決方案、使用者見證與購買連結。
+          </p>
+        </div>
+
+        <div class="card post-card">
+          <span class="card-icon">🤝</span>
+          <h3>5. 置入行銷文</h3>
+          <p style="color: #666; font-size: 0.95rem">
+            透過網紅、KOL
+            或素人視角，在分享日常生活或經驗的同時，自然地帶出產品，降低商業感，提升信任度。
+          </p>
+        </div>
+
+        <div class="card post-card">
+          <span class="card-icon">📖</span>
+          <h3>6. 生活故事化文</h3>
+          <p style="color: #666; font-size: 0.95rem">
+            分享品牌背後的故事、創業心路歷程或團隊日常。用感性的故事建立品牌形象，與粉絲建立深層的情感連結。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Copyright © 2024 吳季樹整理編著 | 適用於數位行銷教學與實作</p>
+    </footer>
+  <a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

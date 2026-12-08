@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facebook 知識型創作者推薦清單 | 個人品牌經營必追名單</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Noto Sans TC", sans-serif;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        min-height: 100vh;
+        padding: 30px;
+        line-height: 1.8;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .header {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 15px;
+      }
+
+      .header .subtitle {
+        color: #65676b;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+      }
+
+      .stats-row {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #1877f2;
+      }
+
+      .stat-label {
+        color: #65676b;
+        font-size: 0.9rem;
+      }
+
+      /* Category Navigation */
+      .category-nav {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .category-btn {
+        padding: 12px 24px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .category-btn:hover,
+      .category-btn.active {
+        background: white;
+        color: #1877f2;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Section */
+      .section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e4e6eb;
+      }
+
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+      }
+
+      .icon-blue {
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+      }
+      .icon-purple {
+        background: linear-gradient(135deg, #833ab4 0%, #5851db 100%);
+      }
+      .icon-orange {
+        background: linear-gradient(135deg, #f56040 0%, #fcaf45 100%);
+      }
+      .icon-green {
+        background: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);
+      }
+      .icon-red {
+        background: linear-gradient(135deg, #e53935 0%, #ff5252 100%);
+      }
+      .icon-teal {
+        background: linear-gradient(135deg, #00897b 0%, #4db6ac 100%);
+      }
+
+      .section h2 {
+        font-size: 1.4rem;
+        color: #1c1e21;
+      }
+
+      /* Creator Card */
+      .creator-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+      }
+
+      .creator-card {
+        background: #f0f2f5;
+        border-radius: 15px;
+        padding: 25px;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .creator-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        border-color: #1877f2;
+      }
+
+      .creator-card.featured {
+        background: linear-gradient(
+          135deg,
+          rgba(24, 119, 242, 0.1) 0%,
+          rgba(13, 71, 161, 0.1) 100%
+        );
+        border: 2px solid #1877f2;
+      }
+
+      .creator-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .creator-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .creator-info h3 {
+        font-size: 1.2rem;
+        color: #1c1e21;
+        margin-bottom: 3px;
+      }
+
+      .creator-info .title {
+        color: #65676b;
+        font-size: 0.9rem;
+      }
+
+      .creator-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-left: auto;
+      }
+
+      .badge-recommended {
+        background: #e7f3ff;
+        color: #1877f2;
+      }
+
+      .badge-expert {
+        background: #fff3e0;
+        color: #e65100;
+      }
+
+      .badge-popular {
+        background: #fce4ec;
+        color: #c2185b;
+      }
+
+      .creator-description {
+        color: #606770;
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+        line-height: 1.7;
+      }
+
+      .creator-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .tag {
+        padding: 5px 12px;
+        background: white;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: #65676b;
+        border: 1px solid #dddfe2;
+      }
+
+      .creator-highlights {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+
+      .highlight-title {
+        font-weight: 600;
+        color: #1c1e21;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .highlight-list {
+        list-style: none;
+      }
+
+      .highlight-list li {
+        padding: 5px 0;
+        color: #606770;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .highlight-list li i {
+        color: #00c853;
+        margin-top: 4px;
+      }
+
+      .creator-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s;
+        font-size: 0.95rem;
+      }
+
+      .creator-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4);
+      }
+
+      /* Strategy Section */
+      .strategy-box {
+        background: linear-gradient(
+          135deg,
+          rgba(24, 119, 242, 0.05) 0%,
+          rgba(13, 71, 161, 0.05) 100%
+        );
+        border-left: 4px solid #1877f2;
+        padding: 20px;
+        border-radius: 0 15px 15px 0;
+        margin: 20px 0;
+      }
+
+      .strategy-box h4 {
+        color: #1877f2;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .strategy-box ul {
+        list-style: none;
+        color: #606770;
+      }
+
+      .strategy-box li {
+        padding: 5px 0;
+        padding-left: 20px;
+        position: relative;
+      }
+
+      .strategy-box li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: #1877f2;
+      }
+
+      /* Tips Card */
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .tip-card {
+        background: #f0f2f5;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .tip-card i {
+        font-size: 2rem;
+        color: #1877f2;
+        margin-bottom: 15px;
+      }
+
+      .tip-card h4 {
+        color: #1c1e21;
+        margin-bottom: 10px;
+      }
+
+      .tip-card p {
+        color: #65676b;
+        font-size: 0.9rem;
+      }
+
+      /* Quote Box */
+      .quote-box {
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+        position: relative;
+      }
+
+      .quote-box::before {
+        content: '"';
+        font-size: 4rem;
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        opacity: 0.3;
+        font-family: Georgia, serif;
+      }
+
+      .quote-box p {
+        font-size: 1.1rem;
+        font-style: italic;
+        margin-bottom: 10px;
+        padding-left: 30px;
+      }
+
+      .quote-box .author {
+        text-align: right;
+        opacity: 0.9;
+        font-size: 0.9rem;
+      }
+
+      /* Summary Table */
+      .summary-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      .summary-table th {
+        background: linear-gradient(135deg, #1877f2 0%, #0d47a1 100%);
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: 500;
+      }
+
+      .summary-table td {
+        padding: 15px;
+        border-bottom: 1px solid #e4e6eb;
+        color: #606770;
+      }
+
+      .summary-table tr:hover {
+        background: #f0f2f5;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+        .header h1 {
+          font-size: 1.8rem;
+        }
+        .creator-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-row {
+          gap: 15px;
+        }
+      }
+    </style>
+  
+  <meta name="description" content="精選12位台灣頂尖Facebook創作者，學習個人品牌經營的最佳範本 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Facebook 知識型創作者推薦清單 | 個人品牌經營必追名單">
+  <meta property="og:description" content="Facebook 知識型創作者推薦清單 | 個人品牌經營必追名單">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1><i class="fab fa-facebook"></i> Facebook 知識型創作者推薦清單</h1>
+        <p class="subtitle">
+          精選 12 位台灣頂尖 Facebook 創作者，學習個人品牌經營的最佳範本
+        </p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-number">12</div>
+            <div class="stat-label">推薦創作者</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">6</div>
+            <div class="stat-label">專業領域</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">可學習策略</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Navigation -->
+      <div class="category-nav">
+        <button
+          class="category-btn active"
+          onclick="scrollToSection('personal-brand')"
+        >
+          <i class="fas fa-user-tie"></i> 個人品牌
+        </button>
+        <button class="category-btn" onclick="scrollToSection('writing')">
+          <i class="fas fa-pen-fancy"></i> 寫作教練
+        </button>
+        <button class="category-btn" onclick="scrollToSection('ecommerce')">
+          <i class="fas fa-shopping-cart"></i> 電商經營
+        </button>
+        <button class="category-btn" onclick="scrollToSection('marketing')">
+          <i class="fas fa-bullhorn"></i> 社群行銷
+        </button>
+        <button class="category-btn" onclick="scrollToSection('career')">
+          <i class="fas fa-briefcase"></i> 職涯發展
+        </button>
+        <button class="category-btn" onclick="scrollToSection('strategy')">
+          <i class="fas fa-lightbulb"></i> 經營策略
+        </button>
+      </div>
+
+      <!-- 個人品牌專家 -->
+      <div class="section" id="personal-brand">
+        <div class="section-header">
+          <div class="section-icon icon-blue">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h2>個人品牌經營專家</h2>
+        </div>
+
+        <div class="creator-grid">
+          <!-- 于為暢 -->
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">于</div>
+              <div class="creator-info">
+                <h3>于為暢</h3>
+                <div class="title">個人品牌事業教練</div>
+              </div>
+              <span class="creator-badge badge-recommended">強力推薦</span>
+            </div>
+            <p class="creator-description">
+              一人公司實踐者，專注教導如何打造個人品牌變現系統。主持《暢學宇宙》Podcast，
+              提倡「輕盈創業」理念，強調用最少資源創造最大價值。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#個人品牌</span>
+              <span class="tag">#一人公司</span>
+              <span class="tag">#Podcast</span>
+              <span class="tag">#知識變現</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 一人公司的商業模式設計</li>
+                <li><i class="fas fa-check"></i> 知識產品的打造與銷售</li>
+                <li><i class="fas fa-check"></i> 社群經營的長期策略思維</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/wendellyu"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+
+          <!-- 鄭緯筌 Vista -->
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">V</div>
+              <div class="creator-info">
+                <h3>鄭緯筌 Vista</h3>
+                <div class="title">內容行銷專家</div>
+              </div>
+              <span class="creator-badge badge-expert">內容專家</span>
+            </div>
+            <p class="creator-description">
+              台灣內容行銷領域的先驅，著有多本內容行銷專書。專注於內容策略、文案寫作、
+              知識管理等領域，經營「內容駭客」品牌。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#內容行銷</span>
+              <span class="tag">#文案</span>
+              <span class="tag">#知識管理</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 內容策略的系統化方法</li>
+                <li><i class="fas fa-check"></i> 專業知識的輸出技巧</li>
+                <li><i class="fas fa-check"></i> 長青內容的創作心法</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/vista.tw"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 寫作教練 -->
+      <div class="section" id="writing">
+        <div class="section-header">
+          <div class="section-icon icon-purple">
+            <i class="fas fa-pen-fancy"></i>
+          </div>
+          <h2>寫作與表達專家</h2>
+        </div>
+
+        <div class="creator-grid">
+          <!-- 歐陽立中 -->
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">歐</div>
+              <div class="creator-info">
+                <h3>歐陽立中</h3>
+                <div class="title">爆文寫作教練</div>
+              </div>
+              <span class="creator-badge badge-recommended">強力推薦</span>
+            </div>
+            <p class="creator-description">
+              「日更」策略的代表人物，連續數年每天發文不間斷。從高中老師轉型為寫作教練，
+              著有《爆文寫作課》等暢銷書，擅長將複雜道理用故事說清楚。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#日更策略</span>
+              <span class="tag">#故事力</span>
+              <span class="tag">#爆文技巧</span>
+              <span class="tag">#演說</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 日更的心態與執行方法</li>
+                <li><i class="fas fa-check"></i> 故事化表達的技巧</li>
+                <li><i class="fas fa-check"></i> 從素人到 KOL 的轉型路徑</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/ohyoung129"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+
+          <!-- 林長揚 -->
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">林</div>
+              <div class="creator-info">
+                <h3>林長揚</h3>
+                <div class="title">懶人包製作專家</div>
+              </div>
+              <span class="creator-badge badge-popular">高人氣</span>
+            </div>
+            <p class="creator-description">
+              以製作精美的知識懶人包聞名，擅長將複雜知識視覺化。物理治療師背景，
+              成功轉型為知識型創作者，是「圖解力」的代表人物。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#懶人包</span>
+              <span class="tag">#圖解力</span>
+              <span class="tag">#視覺化</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 知識視覺化的設計技巧</li>
+                <li><i class="fas fa-check"></i> 懶人包的結構與排版</li>
+                <li><i class="fas fa-check"></i> 專業知識的大眾化表達</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/LinCY.TheThinker"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+
+          <!-- 張忘形 -->
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">張</div>
+              <div class="creator-info">
+                <h3>張忘形</h3>
+                <div class="title">溝通表達講師</div>
+              </div>
+              <span class="creator-badge badge-expert">表達專家</span>
+            </div>
+            <p class="creator-description">
+              專注於溝通表達與簡報技巧的講師，以幽默風趣的文風著稱。
+              擅長用淺顯易懂的方式拆解溝通技巧，貼文常引發大量共鳴與討論。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#溝通表達</span>
+              <span class="tag">#簡報技巧</span>
+              <span class="tag">#幽默風格</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 幽默化的內容表達</li>
+                <li><i class="fas fa-check"></i> 觀點類貼文的寫作技巧</li>
+                <li><i class="fas fa-check"></i> 引發共鳴的議題切入</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/chwanshing"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <p>
+            「寫作不是天賦，是習慣。每天寫，寫到不寫不行，那就是你的競爭力。」
+          </p>
+          <div class="author">— 歐陽立中</div>
+        </div>
+      </div>
+
+      <!-- 電商經營 -->
+      <div class="section" id="ecommerce">
+        <div class="section-header">
+          <div class="section-icon icon-orange">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <h2>電商與團購經營</h2>
+        </div>
+
+        <div class="creator-grid">
+          <!-- 486先生 -->
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">486</div>
+              <div class="creator-info">
+                <h3>486先生（陳延昶）</h3>
+                <div class="title">團購電商教父</div>
+              </div>
+              <span class="creator-badge badge-recommended">強力推薦</span>
+            </div>
+            <p class="creator-description">
+              486團購創辦人，年營收 17 億的電商傳奇。從部落格起家，成功轉型為 FB
+              影音媒體，
+              以「真實評測」與「人味經營」建立超高粉絲黏著度，是信任經濟的最佳典範。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#團購電商</span>
+              <span class="tag">#影音內容</span>
+              <span class="tag">#直播</span>
+              <span class="tag">#產品評測</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 粉絲團媒體化、節目化經營</li>
+                <li><i class="fas fa-check"></i> 1 分鐘短影片的內容策略</li>
+                <li><i class="fas fa-check"></i> 信任經濟的建立方法</li>
+                <li><i class="fas fa-check"></i> 真實人設與生活分享的平衡</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/486View"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+
+          <!-- 電商人妻 Audrey -->
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">A</div>
+              <div class="creator-info">
+                <h3>電商人妻 Audrey</h3>
+                <div class="title">社群電商專家</div>
+              </div>
+              <span class="creator-badge badge-popular">高人氣</span>
+            </div>
+            <p class="creator-description">
+              專注於 IG 與 FB 社群電商經營的專家，以實戰經驗分享聞名。
+              內容涵蓋社群經營、廣告投放、品牌建立等，是許多小型電商的學習對象。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#社群電商</span>
+              <span class="tag">#IG經營</span>
+              <span class="tag">#廣告投放</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 社群電商的實戰技巧</li>
+                <li><i class="fas fa-check"></i> 小預算的廣告投放策略</li>
+                <li><i class="fas fa-check"></i> 女性創業者的經營心法</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/EC.Wife"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+        </div>
+
+        <div class="strategy-box">
+          <h4><i class="fas fa-video"></i> 486先生的影音策略心法</h4>
+          <ul>
+            <li>影片長度控制在 1 分鐘左右，內容不拖泥帶水</li>
+            <li>拍攝團購商品以外的內容（料理、生活），服務粉絲而非只賣東西</li>
+            <li>把粉絲團經營成「486頻道」，電視能做的都能做</li>
+            <li>每年投入 2,000 萬廣告預算，讓鐵粉黏更緊</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 社群行銷 -->
+      <div class="section" id="marketing">
+        <div class="section-header">
+          <div class="section-icon icon-green">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <h2>社群行銷專家</h2>
+        </div>
+
+        <div class="creator-grid">
+          <!-- 阿咪老師 -->
+          <div class="creator-card featured">
+            <div class="creator-header">
+              <div class="creator-avatar">咪</div>
+              <div class="creator-info">
+                <h3>阿咪老師</h3>
+                <div class="title">社群行銷實戰專家</div>
+              </div>
+              <span class="creator-badge badge-recommended">強力推薦</span>
+            </div>
+            <p class="creator-description">
+              擁有 20+ 年數位行銷經驗的社群專家，承接超過 200
+              個客戶專案，培養超過百位小編。 專精於 FB
+              廣告投放、傳統產業數位轉型、社群口碑建立。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#FB廣告</span>
+              <span class="tag">#社群經營</span>
+              <span class="tag">#數位轉型</span>
+              <span class="tag">#小編培訓</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> FB 廣告投放的實戰技巧</li>
+                <li><i class="fas fa-check"></i> 消費者購買決策旅程分析</li>
+                <li><i class="fas fa-check"></i> 社群口碑的精準發文策略</li>
+                <li><i class="fas fa-check"></i> 傳統產業的數位轉型方法</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/mickey97f"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+
+          <!-- 陳思傑 -->
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">傑</div>
+              <div class="creator-info">
+                <h3>陳思傑 Jesse</h3>
+                <div class="title">社群行銷顧問</div>
+              </div>
+              <span class="creator-badge badge-expert">行銷專家</span>
+            </div>
+            <p class="creator-description">
+              只要有人社群顧問執行長，專注於社群行銷策略與品牌顧問。
+              擅長以案例分析的方式拆解行銷策略，內容深入淺出。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#社群策略</span>
+              <span class="tag">#品牌顧問</span>
+              <span class="tag">#案例分析</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 社群行銷的策略思維</li>
+                <li><i class="fas fa-check"></i> 品牌定位與差異化</li>
+                <li><i class="fas fa-check"></i> 熱門案例的深度拆解</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/jesseuni"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 職涯發展 -->
+      <div class="section" id="career">
+        <div class="section-header">
+          <div class="section-icon icon-red">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <h2>職涯與人生發展</h2>
+        </div>
+
+        <div class="creator-grid">
+          <!-- 洪雪珍 -->
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">洪</div>
+              <div class="creator-info">
+                <h3>洪雪珍</h3>
+                <div class="title">職場作家</div>
+              </div>
+              <span class="creator-badge badge-popular">高人氣</span>
+            </div>
+            <p class="creator-description">
+              知名職場作家，著有多本暢銷書。以犀利的觀點分析職場現象，
+              特別關注中年轉職、斜槓人生等議題，文章常引發廣泛討論。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#職場觀點</span>
+              <span class="tag">#中年轉職</span>
+              <span class="tag">#斜槓人生</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 觀點型內容的寫作技巧</li>
+                <li><i class="fas fa-check"></i> 引發討論的議題選擇</li>
+                <li><i class="fas fa-check"></i> 長期內容經營的節奏</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/profile.php?id=100044456198451"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+
+          <!-- 矽谷阿雅 -->
+          <div class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">雅</div>
+              <div class="creator-info">
+                <h3>矽谷阿雅</h3>
+                <div class="title">科技職涯導師</div>
+              </div>
+              <span class="creator-badge badge-expert">海外視角</span>
+            </div>
+            <p class="creator-description">
+              矽谷科技公司產品經理，分享美國科技業的工作經驗與職涯發展。
+              以第一手的矽谷觀察，提供獨特的國際視角。
+            </p>
+            <div class="creator-tags">
+              <span class="tag">#矽谷觀察</span>
+              <span class="tag">#產品經理</span>
+              <span class="tag">#海外職涯</span>
+            </div>
+            <div class="creator-highlights">
+              <div class="highlight-title">🎯 學習重點</div>
+              <ul class="highlight-list">
+                <li><i class="fas fa-check"></i> 獨特視角的內容定位</li>
+                <li><i class="fas fa-check"></i> 專業經驗的分享方式</li>
+                <li><i class="fas fa-check"></i> 跨文化內容的呈現</li>
+              </ul>
+            </div>
+            <a
+              href="https://www.facebook.com/AnyaChengSiliconValley"
+              target="_blank"
+              class="creator-link"
+            >
+              <i class="fab fa-facebook"></i> 追蹤學習
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 經營策略總整理 -->
+      <div class="section" id="strategy">
+        <div class="section-header">
+          <div class="section-icon icon-teal">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <h2>FB 經營策略總整理</h2>
+        </div>
+
+        <h3 style="color: #1c1e21; margin-bottom: 20px">📊 創作者一覽表</h3>
+        <div style="overflow-x: auto">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>創作者</th>
+                <th>專業領域</th>
+                <th>內容特色</th>
+                <th>發文頻率</th>
+                <th>推薦指數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>于為暢</strong></td>
+                <td>個人品牌</td>
+                <td>一人公司、知識變現</td>
+                <td>每週 3-5 篇</td>
+                <td>⭐⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>歐陽立中</strong></td>
+                <td>寫作教學</td>
+                <td>日更、故事力</td>
+                <td>每日 1 篇</td>
+                <td>⭐⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>486先生</strong></td>
+                <td>電商經營</td>
+                <td>影音、直播、評測</td>
+                <td>每日多篇</td>
+                <td>⭐⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>阿咪老師</strong></td>
+                <td>社群行銷</td>
+                <td>FB廣告、數位轉型</td>
+                <td>每週 3-5 篇</td>
+                <td>⭐⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>鄭緯筌 Vista</strong></td>
+                <td>內容行銷</td>
+                <td>內容策略、知識管理</td>
+                <td>每週 2-3 篇</td>
+                <td>⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>林長揚</strong></td>
+                <td>視覺設計</td>
+                <td>懶人包、圖解</td>
+                <td>每週 1-2 篇</td>
+                <td>⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>張忘形</strong></td>
+                <td>溝通表達</td>
+                <td>幽默觀點、共鳴文</td>
+                <td>每週 3-5 篇</td>
+                <td>⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>電商人妻</strong></td>
+                <td>社群電商</td>
+                <td>實戰技巧、廣告投放</td>
+                <td>每週 3-5 篇</td>
+                <td>⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>洪雪珍</strong></td>
+                <td>職場觀點</td>
+                <td>犀利評論、議題討論</td>
+                <td>每週 2-3 篇</td>
+                <td>⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>矽谷阿雅</strong></td>
+                <td>科技職涯</td>
+                <td>矽谷觀察、海外經驗</td>
+                <td>每週 2-3 篇</td>
+                <td>⭐⭐⭐⭐</td>
+              </tr>
+              <tr>
+                <td><strong>陳思傑</strong></td>
+                <td>社群策略</td>
+                <td>案例分析、品牌顧問</td>
+                <td>每週 2-3 篇</td>
+                <td>⭐⭐⭐⭐</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="color: #1c1e21; margin: 30px 0 20px">
+          💡 從這些創作者學到的經營心法
+        </h3>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <i class="fas fa-calendar-check"></i>
+            <h4>日更的力量</h4>
+            <p>
+              歐陽立中證明：持續輸出比完美內容更重要。日更建立習慣，習慣帶來複利。
+            </p>
+          </div>
+          <div class="tip-card">
+            <i class="fas fa-heart"></i>
+            <h4>人味經營</h4>
+            <p>
+              486先生示範：分享生活日常，讓粉絲對你產生情感連結，而不只是買東西的關係。
+            </p>
+          </div>
+          <div class="tip-card">
+            <i class="fas fa-video"></i>
+            <h4>影音優先</h4>
+            <p>短影片時代來臨，1 分鐘內說完重點，內容不拖泥帶水是關鍵。</p>
+          </div>
+          <div class="tip-card">
+            <i class="fas fa-bullseye"></i>
+            <h4>精準定位</h4>
+            <p>每位成功創作者都有明確的領域定位，成為該領域的代表人物。</p>
+          </div>
+          <div class="tip-card">
+            <i class="fas fa-handshake"></i>
+            <h4>信任經濟</h4>
+            <p>消費者買的不是產品，是你親身驗證的「信任感」與「安心感」。</p>
+          </div>
+          <div class="tip-card">
+            <i class="fas fa-comments"></i>
+            <h4>互動優先</h4>
+            <p>
+              臉書是社群平台，不是賣場。營造互動、交朋友，才是正確的經營心態。
+            </p>
+          </div>
+        </div>
+
+        <div class="strategy-box" style="margin-top: 30px">
+          <h4><i class="fas fa-rocket"></i> 開始行動的建議步驟</h4>
+          <ul>
+            <li>
+              <strong>第一步</strong>：選擇 3-5 位與你領域相近的創作者追蹤
+            </li>
+            <li>
+              <strong>第二步</strong>：觀察他們的發文頻率、內容結構、互動方式
+            </li>
+            <li><strong>第三步</strong>：模仿他們的格式，但用自己的觀點創作</li>
+            <li>
+              <strong>第四步</strong>：設定發文目標（如：每週 3 篇），持續執行 3
+              個月
+            </li>
+            <li>
+              <strong>第五步</strong
+              >：分析數據，找出最受歡迎的內容類型，持續優化
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <p>📚 本清單由樹哥學習天地整理製作</p>
+        <p>
+          最後更新：2024 年 12 月 | 持續追蹤這些創作者，學習最新的經營策略！
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function scrollToSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // Update active button
+        document.querySelectorAll(".category-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.currentTarget.classList.add("active");
+      }
+    </script>
+  <a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>

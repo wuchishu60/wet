@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自媒體實戰學院 | 從 0 到 1 的變現藍圖</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- CSS 變數設定 (方便改色) --- */
+      :root {
+        --primary-color: #1a365d; /* 專業深藍 */
+        --accent-color: #ed8936; /* 活力亮橙 */
+        --bg-light: #f7fafc; /* 淺灰背景 */
+        --text-dark: #2d3748; /* 深色文字 */
+        --text-light: #718096; /* 次要文字 */
+        --highlight-bg: #fffaf0; /* 實戰區塊背景(淡橙) */
+        --highlight-border: #fbd38d; /* 實戰區塊邊框 */
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+
+      /* --- 基礎重置 --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Noto Sans TC", sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+      }
+
+      /* --- Header / Hero Section --- */
+      header {
+        background: linear-gradient(135deg, var(--primary-color), #2c5282);
+        color: white;
+        padding: 4rem 1rem;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 2rem auto;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background-color: var(--accent-color);
+        color: white;
+        padding: 12px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform 0.2s, background-color 0.2s;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        background-color: #dd6b20;
+      }
+
+      /* --- Main Content --- */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 1rem;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .section-title span {
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--accent-color);
+        margin: 0 auto;
+      }
+
+      /* --- Grid Layout --- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+
+      /* --- Card Styles --- */
+      .card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card-header {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-icon {
+        font-size: 1.5rem;
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .theory-list {
+        list-style: none;
+        margin-bottom: 1.5rem;
+      }
+
+      .theory-list li {
+        margin-bottom: 0.5rem;
+        padding-left: 1.2rem;
+        position: relative;
+        color: var(--text-dark);
+        font-weight: 500;
+      }
+
+      .theory-list li::before {
+        content: "•";
+        color: var(--accent-color);
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+      }
+
+      /* --- 實戰區塊樣式 (重點) --- */
+      .practical-box {
+        background-color: var(--highlight-bg);
+        border: 1px solid var(--highlight-border);
+        border-radius: 8px;
+        padding: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .practical-box h4 {
+        color: #c05621;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .example-item {
+        margin-bottom: 0.8rem;
+      }
+
+      .example-item strong {
+        display: block;
+        color: #2c5282;
+        margin-bottom: 2px;
+      }
+
+      .example-item:last-child {
+        margin-bottom: 0;
+      }
+
+      /* --- Footer --- */
+      footer {
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+        background-color: #cbd5e0;
+        color: var(--text-dark);
+        font-size: 0.9rem;
+      }
+
+      /* --- RWD Adjustments --- */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  
+  <meta name="description" content="別讓你的才華被演算法埋沒。這是一套結合「定位、內容、流量到變現」的完整實戰操作手冊。 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+    <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="自媒體實戰學院 | 從 0 到 1 的變現藍圖">
+  <meta property="og:description" content="自媒體實戰學院 | 從 0 到 1 的變現藍圖">
+    <style>a[data-off]{opacity:.5;pointer-events:none;cursor:default;filter:grayscale(.6)}.offbar{background:#7a4b00;color:#fff;font:400 14px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 16px;text-align:center}.offbar b{color:#ffe1a6}.offbar a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px;white-space:nowrap}.offback{position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f2937;color:#fff!important;font:700 14px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:11px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92}.offback:hover{opacity:1}@media print{.offbar,.offback{display:none}}</style>
+</head>
+  <body>
+    <header>
+      <h1>自媒體實戰學院</h1>
+      <p>
+        別讓你的才華被演算法埋沒。<br />這是一套結合「定位、內容、流量到變現」的完整實戰操作手冊。
+      </p>
+      <a href="#content" class="cta-button">🚀 開始學習六大心法</a>
+    </header>
+
+    <div id="content" class="container">
+      <div class="section-title">
+        <h2>課程核心模組</h2>
+        <span></span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">一、定位與目標</h3>
+          </div>
+          <div class="card-body">
+            <ul class="theory-list">
+              <li>明確定位：找出利基市場 (Niche)</li>
+              <li>設定目標：制定具體 KPI</li>
+              <li>確認「你是誰」以及「服務誰」</li>
+            </ul>
+            <div class="practical-box">
+              <h4>⚡ 具體操作範例</h4>
+              <div class="example-item">
+                <strong>❌ 錯誤定位</strong>
+                「我是教英文的。」(太模糊)
+              </div>
+              <div class="example-item">
+                <strong>✅ 精準定位</strong>
+                「我專門教<b>科技業工程師</b>，如何用<b>英文做商務簡報</b>。」
+              </div>
+              <div class="example-item">
+                <strong>📊 初期 KPI</strong>
+                目標不是變現，是「驗證」。<br />設定：累積 1,000 粉絲，平均留言
+                > 10 則。
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <span class="card-icon">📝</span>
+            <h3 class="card-title">二、內容策略</h3>
+          </div>
+          <div class="card-body">
+            <ul class="theory-list">
+              <li>堅持品質：內容為王</li>
+              <li>形式多樣化：圖文/影音/直播</li>
+              <li>規律發布：培養收看習慣</li>
+            </ul>
+            <div class="practical-box">
+              <h4>⚡ 具體操作範例</h4>
+              <div class="example-item">
+                <strong>🐟 一魚多吃法</strong>
+                1. 寫一篇深度部落格 (Blog)<br />
+                2. 擷取金句做 5 張 IG 圖文<br />
+                3. 唸出來拍成 60 秒 Reels
+              </div>
+              <div class="example-item">
+                <strong>📅 黃金排程表</strong>
+                週一：知識乾貨 (解決問題)<br />
+                週三：生活花絮 (拉近距離)<br />
+                週五：互動問答 (QA)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <span class="card-icon">🎨</span>
+            <h3 class="card-title">三、品牌與差異化</h3>
+          </div>
+          <div class="card-body">
+            <ul class="theory-list">
+              <li>視覺統一：建立色調與風格</li>
+              <li>建立權威：展現專業知識</li>
+              <li>差異化：找出與對手不同處</li>
+            </ul>
+            <div class="practical-box">
+              <h4>⚡ 具體操作範例</h4>
+              <div class="example-item">
+                <strong>🔨 視覺錘 (Visual Hammer)</strong>
+                固定品牌色票（如：深藍配亮黃）。使用固定模板，每次只改字與圖。
+              </div>
+              <div class="example-item">
+                <strong>🌟 差異化策略</strong>
+                競品若嚴肅教學，你就用「迷因
+                (Meme)」或「脫口秀」風格，主打輕鬆好笑但有乾貨。
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <span class="card-icon">💬</span>
+            <h3 class="card-title">四、互動與粉絲</h3>
+          </div>
+          <div class="card-body">
+            <ul class="theory-list">
+              <li>提升互動：善用 CTA</li>
+              <li>社群連結：經營私域流量</li>
+              <li>真實互動：獎勵回饋機制</li>
+            </ul>
+            <div class="practical-box">
+              <h4>⚡ 具體操作範例</h4>
+              <div class="example-item">
+                <strong>🗣️ 強力 CTA</strong>
+                不要說「請按讚」，要說「你也有遇過這種老闆嗎？留言『+1』告訴我！」
+              </div>
+              <div class="example-item">
+                <strong>🎁 鐵粉獎勵</strong>
+                每月選出一位「頭號粉絲」送咖啡券，並在限動公開表揚，激勵他人互動。
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <span class="card-icon">🚀</span>
+            <h3 class="card-title">五、流量與平台</h3>
+          </div>
+          <div class="card-body">
+            <ul class="theory-list">
+              <li>平台選擇：依屬性選戰場</li>
+              <li>SEO 優化：關鍵字與標籤</li>
+              <li>跨平台整合：內容生態圈</li>
+            </ul>
+            <div class="practical-box">
+              <h4>⚡ 具體操作範例</h4>
+              <div class="example-item">
+                <strong>🔍 SEO 埋詞技巧</strong>
+                IG 貼文內埋入長尾關鍵字：不只打 #英文，要打 #商務英文
+                #職場溝通。
+              </div>
+              <div class="example-item">
+                <strong>🔗 跨平台導流</strong>
+                話術：「IG 篇幅有限，想看完整操作步驟，點主頁連結去部落格看！」
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <span class="card-icon">💰</span>
+            <h3 class="card-title">六、數據與變現</h3>
+          </div>
+          <div class="card-body">
+            <ul class="theory-list">
+              <li>數據分析：持續優化方向</li>
+              <li>變現途徑：廣告、業配、產品</li>
+              <li>IP 化經營：建立長期模式</li>
+            </ul>
+            <div class="practical-box">
+              <h4>⚡ 具體操作範例</h4>
+              <div class="example-item">
+                <strong>📈 數據決策</strong>
+                收藏高 = 乾貨（多做吸粉）；留言高 = 共鳴（多做導購信任）。
+              </div>
+              <div class="example-item">
+                <strong>🪜 產品階梯</strong>
+                免費：IG 貼文<br />
+                低價：$199 模板 PDF (引流)<br />
+                高價：$3,000 線上課程 (利潤)
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 自媒體實戰學院. All Rights Reserved.</p>
+      <p>把知識變成價值，從今天開始。</p>
+    </footer>
+  <a class="offback" href="../index.html">← 教材首頁</a>
+</body>
+</html>
